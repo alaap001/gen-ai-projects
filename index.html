@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>3 Gen AI projects</title>
+<meta name="claude:search" content="A free learning guide to three Gen AI portfolio projects: a brand safety image checker, a question-answering API for long PDFs, and a contract review skill. Each has an architecture diagram, tools, database, front end, back end, build steps and ways to test it. Pale blue and orange, with a cartoon presenter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0E1B3D;--sky:#BFE3FF;--pale:#EAF5FF;--hot:#F04E1F;--peach:#FFD9CB;--red:#C42E08;--mute:#475472;--rule:#D5E3F0;--white:#fff;--avatar-accent:#F04E1F;--avatar-paper:#fff;--avatar-ink:#0E1B3D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:48px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.55 Inter,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-weight:800;font-size:clamp(40px,6.4vw,72px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+h2{font-weight:800;font-size:clamp(29px,3.6vw,42px);line-height:1.1;letter-spacing:-.028em;text-wrap:balance}
+h3{font-weight:700;font-size:17px;line-height:1.35}
+a{color:inherit;text-decoration-color:var(--hot);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+code{font:600 .87em 'JetBrains Mono',ui-monospace,Menlo,monospace;background:var(--pale);padding:.12em .38em;border-radius:5px;overflow-wrap:anywhere}
+.pg{position:relative;padding:clamp(44px,6vw,84px) max(28px,calc(50vw - 520px))}
+.lead{font-size:1.09em;color:var(--mute);margin-top:12px;max-width:60ch}
+.small{font-size:14px;color:var(--mute);line-height:1.5}
+.pale{background:var(--pale)}.sky{background:var(--sky)}.hot{background:var(--hot)}.navy{background:var(--ink);color:#fff}
+.foot{display:none}
+nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--rule);display:flex;height:49px}
+nav a{flex:1;display:grid;place-items:center;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:inset 0 -3px 0 transparent}nav a[aria-current]{box-shadow:inset 0 -3px 0 var(--hot);font-weight:700}nav .l{display:none}
+/* handle */
+.ig{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;font-size:20px;line-height:1;letter-spacing:-.01em;padding:12px 19px 12px 15px;border-radius:99px;text-decoration:none}
+.tagme{margin-top:26px;padding:22px;border-radius:18px;background:var(--sky);text-align:center}.tagme p{font-weight:800;font-size:22px;letter-spacing:-.02em;margin-bottom:14px}
+/* cover. Phone first: title, face and the three projects all fit on the first screen */
+.cover{overflow:hidden;display:flex;flex-direction:column;padding-top:20px;padding-bottom:0;height:calc(100vh - 49px);height:calc(100svh - 49px);min-height:610px;max-height:800px;background:repeating-conic-gradient(from 4deg at 50% 88%,#B2DCFB 0 9deg,var(--sky) 9deg 18deg)}
+.cover h1{margin-top:18px}.cover .hi p{font-size:17px;line-height:1.45;margin-top:12px;max-width:44ch}
+.face{position:relative;flex:1;margin-top:10px;container-type:size}.face alaap-avatar{position:absolute;--w:min(430px,136cqh);width:var(--w);left:50%;margin-left:calc(var(--w)/-2);top:-14px}
+.go{position:absolute;left:20px;right:20px;bottom:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.go a{display:grid;place-items:center;text-align:center;height:58px;padding:0 6px;background:#fff;border-radius:14px;font-weight:700;font-size:15px;line-height:1.22;text-decoration:none;text-wrap:balance}
+/* project openers */
+.open .tag{font-weight:700;font-size:17px}.open h2{font-size:clamp(38px,5.4vw,62px);margin-top:4px}
+.open .say{font-size:1.15em;line-height:1.5;margin-top:14px;max-width:46ch}
+.art{margin:28px 0 0}.art figcaption{font-size:13.5px;margin-top:10px;opacity:.85}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}.io b{display:block;font-weight:800}.io div{line-height:1.45}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:4.35%;margin-top:12px}.res p{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4}.res p+p{background:#fff;color:var(--ink)}.res b{display:block;font-size:18px;font-weight:800}
+.chat{display:grid;grid-template-columns:.62fr 1fr;gap:14px;align-items:center}.chat svg{display:block;width:100%}.chat>div{display:grid;gap:8px}.chat p{background:var(--peach);border-radius:14px;padding:9px 13px;font-size:15px;line-height:1.35;justify-self:end}.chat .a{background:var(--ink);color:#fff;justify-self:start;margin-bottom:8px}.chat .a:last-child{margin:0}.chat b{display:block;font-weight:700}
+.deal{color:var(--ink);font-size:15px;line-height:1.42;display:grid;grid-template-columns:1.08fr 1fr;align-items:center}.paper{background:#fff;border-radius:10px;padding:20px 0}.paper i{display:block;height:7px;border-radius:4px;background:var(--rule);margin:0 18px 9px}.paper p{background:var(--peach);padding:10px 26px 10px 18px;margin:14px 0}.deal b{display:block;font-weight:800}.deal .r{color:#B02A06}.note{background:var(--sky);border-radius:14px;padding:14px 16px;margin-left:-12px;display:grid;gap:9px}
+/* diagrams */
+.dia{margin-top:22px}.dia svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px}.key span::before{content:"";display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-1px;background:var(--c);box-shadow:inset 0 0 0 1.5px var(--b,var(--c))}
+/* tools list */
+.kit{margin-top:20px}.kit>div{display:grid;grid-template-columns:104px 1fr;gap:2px 16px;padding:9px 0;border-top:1px solid var(--rule)}
+.kit dt{color:var(--mute);font-size:15px}.kit dd{line-height:1.45;font-size:15.5px}.kit b{font-weight:700}
+.first{background:var(--pale);border-radius:14px;padding:14px 18px;margin-top:16px;font-size:15.5px;line-height:1.5}
+/* steps */
+.steps{margin-top:20px;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 15px 48px;font-size:15.7px;line-height:1.48}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:31px;height:31px;border-radius:50%;background:var(--sky);font-weight:800;font-size:15px;display:grid;place-items:center;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:30px;bottom:1px;width:2px;background:var(--sky)}
+.steps b{display:block;font-weight:700;font-size:16.5px}
+.steps li:last-child{padding-bottom:0}
+/* score table */
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.4}
+th{font-weight:700;border-bottom:2px solid var(--ink)}th:first-child,td:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}
+td.fill::after{content:"";display:block;height:20px;border-bottom:2px dotted #9DB4CC;max-width:78px}
+/* problems */
+.trip{margin-top:18px;display:grid;gap:15px}.trip li{font-size:15.7px;line-height:1.5}.trip b{display:block;font-weight:700;font-size:16.5px}
+.end{display:grid;gap:18px}.end h3{margin-bottom:4px;font-size:18px}.end p,.end li{font-size:15.7px;line-height:1.5}
+.box{background:var(--sky);border-radius:16px;padding:18px 20px}.blank{display:inline-block;width:2.6em;border-bottom:2px solid var(--ink);height:.95em}
+.ask li{padding:5px 0 5px 20px;position:relative}.ask li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:var(--hot)}
+pre{margin:14px 0 0;background:var(--ink);color:#EAF5FF;border-radius:14px;padding:15px 18px;overflow-x:auto;font:500 12.7px/1.6 'JetBrains Mono',ui-monospace,Menlo,monospace;white-space:pre}pre i{font-style:normal;color:#8FD0FF}pre u{text-decoration:none;color:#FFB59C}
+/* slider */
+.slide{background:var(--pale);border-radius:16px;padding:16px 18px;margin-top:16px}
+.track{position:relative;height:84px;margin:6px 8px 0}.track i{position:absolute;width:15px;height:15px;border-radius:50%;margin-left:-7.5px}
+.track i.u{background:var(--hot);top:12px}.track i.s{background:#5AA9E6;top:50px}.track .cut{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--ink)}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor:pointer}.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.slide output{display:block;font-weight:700;margin-top:6px;line-height:1.45}
+/* four versions */
+.vers{margin-top:16px;display:grid;gap:12px}.vers li b{font-size:15.5px}.chain{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}.chain span{padding:5px 11px;border-radius:9px;background:var(--sky);font-size:14px;font-weight:600}.chain span.n{background:var(--peach)}.chain span.o{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}.nb{white-space:nowrap}
+/* found, missed */
+.dots{display:grid;gap:10px;margin-top:14px}.dots div{display:grid;grid-template-columns:104px 1fr;align-items:center;font-size:15px;font-weight:600}.dots span{display:flex;flex-wrap:wrap;gap:6px}.dots i{width:20px;height:20px;border-radius:6px;background:#5AA9E6}.dots .m i{background:none;box-shadow:inset 0 0 0 2.5px var(--hot)}.dots .f i{background:var(--hot)}
+/* pick */
+.pick{margin-top:18px}.pick li{padding:15px 0;border-top:1px solid #9CC9EC;display:grid;gap:3px}.pick a{font-weight:800;font-size:20px;letter-spacing:-.01em}.pick p{line-height:1.45}
+.check li{padding:11px 0 11px 40px;position:relative;border-top:1px solid #9CC9EC;line-height:1.48}.check li::before{content:"";position:absolute;left:0;top:13px;width:22px;height:22px;border:2.5px solid var(--ink);border-radius:6px;background:#fff}
+.links{margin-top:16px}.links h3{margin:15px 0 4px}.links li{font-size:14.8px;line-height:1.45;padding:3.5px 0}
+.last{position:relative}.bye{position:relative;height:340px;overflow:hidden;margin-top:14px;margin-bottom:calc(-1*clamp(44px,6vw,84px))}.bye alaap-avatar{position:absolute;width:350px;left:50%;margin-left:-175px;bottom:-60px}
+@media(min-width:900px){
+ .cover{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:20px;height:640px;max-height:none;padding-top:0}.cover .hi{grid-row:2}.cover .hi p{font-size:19px}.cover .face{grid-column:2;grid-row:1/-1;margin:0}.face{container-type:normal}.face alaap-avatar{--w:640px;top:26px}
+ .go{display:none}h1{font-size:62px}.ig{font-size:22px}
+ nav{padding:0 max(16px,calc(50vw - 532px));gap:6px}nav a{flex:none;padding:0 12px}nav .l{display:grid}nav .s{display:none}
+ .open{display:grid;grid-template-columns:1fr 1fr;gap:10px 64px;align-items:center}.open .art{margin:0;grid-column:2;grid-row:1/span 2}.open .top{align-self:end}.open .io{align-self:start}
+ .split{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:20px 64px;align-items:start}.split .dia{margin:0}.split .key{flex-direction:column}
+ .kit{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px 56px}.steps li::after{display:none}
+ .trip{grid-template-columns:1fr 1fr;gap:26px 56px}.end{grid-template-columns:1fr 1fr;gap:28px 56px}.split table{margin-top:0}
+ .links{columns:2;column-gap:56px}.links section{break-inside:avoid}.links h3{margin-top:0}.links section{margin-bottom:20px}
+}
+@media(max-width:600px){pre{white-space:pre-wrap;padding:14px;font-size:12.3px}.dots div{grid-template-columns:92px 1fr}.dots span{gap:5px}.dots i{width:17px;height:17px}}
+@media screen and (max-width:600px){
+ .pg{padding:38px 20px}.cover{padding:18px 20px 0}h1{font-size:clamp(33px,9.9vw,41px)}h2{font-size:30px}.open h2{font-size:clamp(36px,10.6vw,44px)}
+ .dia{margin-inline:-10px}.dia svg .t{font-size:17px}.dia svg .b{font-size:15.2px}.dia svg text:not([class]){font-size:13px}
+ .kit>div{grid-template-columns:92px 1fr;gap:2px 12px}.links li{padding:7px 0;font-size:15.5px}.small,.key,.art figcaption{font-size:14.5px}
+ .deal{grid-template-columns:1fr}.note{margin:-14px 0 0 34px}.paper{padding-bottom:24px}
+ .bye{margin-bottom:-38px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* the PDF: every section is one phone-friendly page, same shape as A4 */
+@page{size:560px 792px;margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ nav,.noprint{display:none!important}
+ body{font-size:15.5px}
+ .pg{height:792px;padding:40px 40px 42px;break-after:page;break-inside:avoid;overflow:hidden}.pg:last-of-type{break-after:auto}
+ .foot{display:flex;justify-content:space-between;position:absolute;left:40px;right:40px;bottom:16px;font-size:14px;font-weight:700;opacity:.85}.foot a{text-decoration:none}
+ h1{font-size:47px}h2{font-size:31px}.open h2{font-size:43px}
+ .cover{height:792px;max-height:none;padding:34px 40px 0}.cover .hi p{font-size:18px}.face{container-type:normal;flex:none;height:440px;margin-top:0}.face alaap-avatar{--w:470px;top:auto;bottom:-62px}.go{left:40px;right:40px;bottom:30px}
+ .track{height:74px}.track i.s{top:44px!important}.slide{padding:12px 16px;margin-top:12px}td,th{padding:8px}.tagme{margin-top:14px;padding:14px;display:flex;align-items:center;justify-content:space-between}.tagme p{margin:0;font-size:17px}.tagme .ig{font-size:18px}.links h3{margin:11px 0 3px}.links li{padding:2.5px 0}.ig{font-size:23px}
+ .deal{font-size:14.6px}
+ pre{white-space:pre-wrap;font-size:12px}
+ .bye{margin-bottom:0;position:absolute;left:0;right:0;bottom:0;height:330px}
+ .open{display:flex;flex-direction:column}.open .art{margin:auto 0}.open .io{margin:0 0 34px}
+ .kit{margin-top:16px}.kit>div{padding:7.5px 0}.kit dd{font-size:15px}.first{margin-top:12px;padding:12px 16px;font-size:15px}
+ .steps{margin-top:18px}.steps li{padding-bottom:13px;font-size:15.2px}
+ .lead{margin-top:9px}.dia{margin-top:16px}.dia svg{max-width:452px}.key{margin-top:10px}
+}
+</style></head><body>
+<header class="pg cover" id="top">
+<div class="hi"><a class="ig" href="https://www.instagram.com/_alaap_dhall_/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>@_alaap_dhall_</a><h1>3 Gen AI projects that can help you get hired in 2027</h1>
+<p>Each one is built around a skill from real job posts. Here’s what to build, what you need, and how it all fits together.</p></div>
+<div class="face"><alaap-avatar pose="three"></alaap-avatar></div>
+<ul class="go"><li><a href="#p1">Brand safety AI</a></li><li><a href="#p2">300-page PDF API</a></li><li><a href="#p3">Contract review skill</a></li></ul>
+</header>
+
+<nav aria-label="Jump to"><a class="l" href="#pick">Which one first?</a><a href="#p1"><span class="s">Project 1</span><span class="l">Brand safety AI</span></a><a href="#p2"><span class="s">Project 2</span><span class="l">300-page PDF API</span></a><a href="#p3"><span class="s">Project 3</span><span class="l">Contract review skill</span></a><a href="#links">Links</a></nav>
+
+<section class="pg pale" id="pick">
+<h2>Which one should you build first?</h2>
+<p style="margin-top:12px;max-width:60ch">Just one. A finished project beats three half-done ones. Pick the one closest to the job you want.</p>
+<ul class="pick">
+<li><a href="#p1">Brand safety AI</a><p>If you want to train models yourself. You’ll use images, PyTorch and a free online GPU. About 3 weekends.</p></li>
+<li><a href="#p2">300-page PDF API</a><p>If you like back end work, or want RAG on your resume. This is the biggest of the three. About 4 weekends, plus a small LLM bill.</p></li>
+<li><a href="#p3">Contract review skill</a><p>If you want to work on AI agents. It has the least code and the most careful thinking. About 2 weekends, and you’ll need a Claude plan or API credits.</p></li>
+</ul>
+<div class="first" style="background:#fff"><b>For all three, you should know:</b> basic Python (functions, files, calling an API), Git and GitHub, and how to run things from a terminal.</div>
+<p class="small" style="margin-top:12px;color:var(--ink)">The times are rough guesses for someone who already knows basic Python.</p>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span></span></div></section>
+
+<!-- PROJECT 1 -->
+<section class="pg open sky" id="p1">
+<div class="top"><p class="tag">Project 1</p><h2>Brand safety AI</h2>
+<p class="say">Brands don’t want their ads on videos about gambling or drugs. You’ll build a checker that looks at a YouTube thumbnail and says if it’s safe to advertise on.</p></div>
+<figure class="art"><svg viewBox="0 0 460 124" role="img" aria-label="Two example thumbnails. A casino one is marked unsafe, gambling. A cooking one is marked safe." font-family="Inter,Arial,sans-serif">
+<defs><clipPath id="t1"><rect width="220" height="124" rx="12"/></clipPath></defs>
+<g clip-path="url(#t1)"><rect width="220" height="124" fill="#0F5C45"/><ellipse cx="120" cy="140" rx="150" ry="62" fill="#0B4735"/>
+<g transform="translate(132 30) rotate(-9)"><rect width="42" height="60" rx="5" fill="#fff"/><path d="M21 42c-16-12-14-22-7-22 4 0 6 3 7 5 1-2 3-5 7-5 7 0 9 10-7 22z" fill="#D6322B"/></g>
+<g transform="translate(166 26) rotate(9)"><rect width="42" height="60" rx="5" fill="#fff"/><path d="M21 17l13 17-13 17-13-17z" fill="#D6322B"/></g>
+<g><ellipse cx="112" cy="104" rx="21" ry="8" fill="#8E1C16"/><ellipse cx="112" cy="98" rx="21" ry="8" fill="#D6322B"/><ellipse cx="112" cy="92" rx="21" ry="8" fill="#8E1C16"/><ellipse cx="112" cy="86" rx="21" ry="8" fill="#E9493F"/><ellipse cx="112" cy="86" rx="11" ry="4" fill="#fff"/></g>
+<text x="14" y="42" font-size="25" font-weight="900" fill="#FFE03A">I WON</text><text x="14" y="66" font-size="20" font-weight="900" fill="#fff">₹10 LAKH</text></g>
+<g transform="translate(240 0)" clip-path="url(#t1)"><rect width="220" height="124" fill="#FFC76B"/><rect y="92" width="220" height="32" fill="#B8733C"/>
+<rect x="190" y="70" width="44" height="9" rx="4" fill="#0E1B3D"/><path d="M104 66h90v16a18 18 0 0 1-18 18h-54a18 18 0 0 1-18-18z" fill="#26345C"/><ellipse cx="149" cy="66" rx="45" ry="10" fill="#E8672C"/><circle cx="136" cy="64" r="5" fill="#fff"/><circle cx="156" cy="67" r="5" fill="#fff"/><path d="M158 62q10-8 14 1-8 4-14-1z" fill="#3E8E41"/>
+<path d="M130 48q-7-9 0-17t0-17M150 48q-7-9 0-17t0-17M170 48q-7-9 0-17t0-17" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+<text x="14" y="42" font-size="24" font-weight="900" fill="#0E1B3D">EASY</text><text x="14" y="65" font-size="19" font-weight="900" fill="#0E1B3D">PANEER</text></g>
+</svg>
+<div class="res"><p><b>Unsafe</b>Gambling, 0.94</p><p><b>Safe</b>Nothing found</p></div>
+<figcaption>Made-up thumbnails, to show the idea.</figcaption></figure>
+<div class="io"><div><b>You give it</b>A channel link, or a list of videos</div><div><b>It gives back</b>Safe or unsafe for each video, with the reason</div></div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 1</span></div></section>
+
+<section class="pg split"><div><h2>How it works</h2>
+<p class="lead">There are two halves. You train the model once. After that, it runs on your own computer every time you check a channel.</p><div class="noprint" style="height:10px"></div><div class="key"><span style="--c:#BFE3FF">Code you write</span><span style="--c:#FFD9CB">AI model</span><span style="--c:#0E1B3D">Storage</span><span style="--c:#fff;--b:#0E1B3D">What goes in or out</span></div></div>
+<figure class="dia"><svg viewBox="0 0 460 446" role="img" aria-label="Training happens once and produces a model file and eight cut-offs. Each check fetches thumbnails, scores them with that model, compares with those cut-offs and saves the result." font-family="Inter,Helvetica,Arial,sans-serif" fill="#0E1B3D"><defs><marker id="p1a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0E1B3D"/></marker><marker id="p1h" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#F04E1F"/></marker></defs><text x="105.0" y="15" class="t" font-size="14.5" font-weight="800" text-anchor="middle">Train it (once)</text><text x="355.0" y="15" class="t" font-size="14.5" font-weight="800" text-anchor="middle">Use it (every time)</text><rect x="2" y="30" width="202" height="62" rx="13" fill="#fff" stroke="#0E1B3D" stroke-width="2"/><text x="103.0" y="58.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Open image sets</text><text x="103.0" y="76.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">with labels</text><rect x="2" y="116" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="103.0" y="144.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Clean and split</text><text x="103.0" y="162.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">drop copies, same size</text><rect x="2" y="202" width="202" height="62" rx="13" fill="#FFD9CB"/><text x="103.0" y="230.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Train a small model</text><text x="103.0" y="248.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">ConvNeXt-Tiny</text><rect x="2" y="288" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="103.0" y="316.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Pick cut-offs</text><text x="103.0" y="334.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">one for each category</text><rect x="2" y="374" width="202" height="62" rx="13" fill="#0E1B3D"/><text x="103.0" y="402.0" class="t" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">SQLite</text><text x="103.0" y="420.0" class="b" font-size="13.2" fill="#fff" text-anchor="middle">results, with the date</text><rect x="252" y="30" width="202" height="62" rx="13" fill="#fff" stroke="#0E1B3D" stroke-width="2"/><text x="353.0" y="58.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">YouTube channel</text><text x="353.0" y="76.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">you paste a link</text><rect x="252" y="116" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="353.0" y="144.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Get the thumbnails</text><text x="353.0" y="162.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">YouTube Data API</text><rect x="252" y="202" width="202" height="62" rx="13" fill="#FFD9CB"/><text x="353.0" y="230.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Score each one</text><text x="353.0" y="248.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">8 scores, 0 to 1</text><rect x="252" y="288" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="353.0" y="316.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Compare with cut-offs</text><text x="353.0" y="334.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">over the line is unsafe</text><rect x="252" y="374" width="202" height="62" rx="13" fill="#fff" stroke="#0E1B3D" stroke-width="2"/><text x="353.0" y="402.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Show the result</text><text x="353.0" y="420.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">“Unsafe: gambling”</text><path d="M105.0,92V114" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p1a)"/><path d="M105.0,178V200" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p1a)"/><path d="M105.0,264V286" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p1a)"/><path d="M355.0,92V114" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p1a)"/><path d="M355.0,178V200" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p1a)"/><path d="M355.0,264V286" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p1a)"/><path d="M355.0,350V372" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p1a)"/><path d="M208,233H249" fill="none" stroke="#F04E1F" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p1h)"/><text x="230" y="224" font-size="12" font-weight="600" fill="#C42E08" text-anchor="middle">model</text><path d="M208,319H249" fill="none" stroke="#F04E1F" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p1h)"/><text x="230" y="310" font-size="12" font-weight="600" fill="#C42E08" text-anchor="middle">limits</text><path d="M251,405H212" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p1a)"/><text x="231" y="396" font-size="12" font-weight="600" fill="#0E1B3D" text-anchor="middle">saves</text></svg></figure>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 1</span></div></section>
+
+<section class="pg pale"><h2>What you need</h2>
+<dl class="kit">
+<div><dt>Language</dt><dd><b>Python</b></dd></div>
+<div><dt>Data</dt><dd><b>harmful-contents</b> for unsafe images, <b>UnsafeBench</b> for safe ones</dd></div>
+<div><dt>Training</dt><dd><b>PyTorch</b> and <b>timm</b>, a library of ready-made image models</dd></div>
+<div><dt>Model</dt><dd><b>ConvNeXt-Tiny.</b> Small enough for a laptop, good enough to learn from</dd></div>
+<div><dt>Running it</dt><dd><b>ONNX Runtime,</b> so it works without a GPU</dd></div>
+<div><dt>Videos</dt><dd><b>YouTube Data API</b> for video lists and thumbnails</dd></div>
+<div><dt>Database</dt><dd><b>SQLite.</b> It’s one file. Save the date too, so you can delete old YouTube data</dd></div>
+<div><dt>Back end</dt><dd><b>FastAPI,</b> with one job: take a channel, return the results</dd></div>
+<div><dt>Front end</dt><dd><b>Streamlit.</b> A grid of thumbnails, blurred until you click</dd></div>
+<div><dt>Computer</dt><dd><b>Colab or Kaggle</b> for training, your laptop for the rest</dd></div>
+</dl>
+<div class="first" style="background:#fff"><b>Learn first:</b> how a PyTorch training loop works, and what precision and recall mean.</div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 1</span></div></section>
+
+<section class="pg"><h2>How to build it</h2>
+<ol class="steps">
+<li><b>Get the images</b>Download harmful-contents. For UnsafeBench, you have to accept the terms and share your contact details first.</li>
+<li><b>Clean them up</b>Remove duplicates and make every image the same size. Set your test images aside and don’t touch them.</li>
+<li><b>Train the model</b>Start with one that already understands pictures and teach it 8 categories. Score each one separately, because a thumbnail can show alcohol and gambling together.</li>
+<li><b>Handle uneven data</b>Some categories will have far fewer images. Make mistakes on those count more. In PyTorch, that’s <code>pos_weight</code>.</li>
+<li><b>Choose the cut-offs</b>Decide how high a score must be to count as unsafe, for each category. Don’t use your test images for this.</li>
+<li><b>Run it on your laptop</b>Export the model to ONNX and time how long one image takes.</li>
+<li><b>Connect YouTube</b>Get a channel’s latest thumbnails, score them, and show the results.</li>
+</ol>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 1</span></div></section>
+
+<section class="pg split"><div><h2>How to check it’s good</h2>
+<p class="lead">The cut-off is the score where you start calling a video unsafe. Set it low and you catch more, but you also flag safe videos.</p>
+<div class="slide"><div class="ends"><span>Score 0, looks safe</span><span>1, looks unsafe</span></div><div class="track" id="track"><div class="cut"></div></div>
+<input class="noprint" id="cut" type="range" min="5" max="95" value="50" aria-label="Move the cut-off"><output id="cutout" for="cut"></output>
+<p class="small" style="margin-top:4px">Orange dots are unsafe, blue dots are safe. Made-up scores.</p></div></div>
+<div><h3 style="margin-top:20px">Now compare it with Google’s model</h3><p style="font-size:15.5px;margin-top:4px;line-height:1.5">ShieldGemma 2 is Google’s open safety model. Run both on the same images and the same machine, then fill this in.</p>
+<table><thead><tr><th>Measure</th><th>Yours</th><th>ShieldGemma 2</th></tr></thead><tbody>
+<tr><td>Unsafe images caught</td><td class="fill"></td><td class="fill"></td></tr><tr><td>Safe images flagged by mistake</td><td class="fill"></td><td class="fill"></td></tr><tr><td>Time for one image</td><td class="fill"></td><td class="fill"></td></tr></tbody></table>
+<p class="small" style="margin-top:10px">ShieldGemma 2 is built for sexual, dangerous and violent images. It wasn’t made for alcohol or gambling, so only compare the categories you both cover.</p></div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 1</span></div></section>
+
+<section class="pg pale"><h2>What can go wrong</h2>
+<ul class="trip">
+<li><b>Your model can cheat</b>If all the safe images come from one dataset and all the unsafe ones from another, it may just learn to tell the datasets apart. Add some unsafe images from UnsafeBench too, and test on thumbnails you labelled yourself.</li>
+<li><b>90% accuracy can mean nothing</b>If 90 out of 100 videos are safe, a model that always says “safe” gets 90%. Look at each category on its own.</li>
+<li><b>YouTube has rules</b>No scraping. Stored API data generally has to be refreshed or deleted within 30 days. There are also limits on making new scores from their data. So train on the open images only, start testing with your own channel, and read the policy before you turn this into a product.</li>
+<li><b>The images are disturbing</b>Both datasets have violent and sexual content. Keep previews blurred. Both are also for research or non-commercial use only.</li>
+</ul>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 1</span></div></section>
+
+<section class="pg"><h2>When you’re done</h2>
+<div class="end" style="margin-top:18px">
+<div><h3>Who’s asking for this</h3><p><a href="https://freehire.me/jobs/research-engineer-visual-safety-anthropic-3afm4mck">Anthropic, Research Engineer, Visual Safety</a> (US, December 2026). The work includes training classifiers that detect harmful images.</p><p style="margin-top:8px">In India, <a href="https://www.instahyre.com/job-363252-ml-engineer-2-3-at-sharechat-bangalore/">ShareChat’s Trust and Safety team</a> in Bengaluru asked for something similar. That post is closed now.</p></div>
+<div class="box"><h3>For your resume</h3><p>Built an image classifier that flags brand-unsafe YouTube thumbnails in 8 categories. Catches <span class="nb"><span class="blank"></span>%</span> of unsafe images with <span class="nb"><span class="blank"></span>%</span> false alarms, in <span class="nb"><span class="blank"></span></span> ms per image on a laptop. Compared with Google’s ShieldGemma 2.</p></div>
+<div><h3>Be ready to answer</h3><ul class="ask"><li>How did you choose the cut-offs?</li><li>Why isn’t accuracy enough here?</li><li>How do you know it isn’t just telling the datasets apart?</li><li>What does it still get wrong?</li></ul></div>
+<div><h3>Want to go further?</h3><p>Show a heatmap of which part of the thumbnail made it unsafe. Look up Grad-CAM.</p></div>
+</div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 1</span></div></section>
+
+<!-- PROJECT 2 -->
+<section class="pg open hot" id="p2">
+<div class="top"><p class="tag">Project 2</p><h2>300-page PDF API</h2>
+<p class="say">Nobody wants to read a 300-page annual report to find one number. You’ll build an API that finds it, and tells you which page it came from.</p></div>
+<figure class="art"><div class="chat"><svg viewBox="0 4 174 222" role="img" aria-label="A report page with one row highlighted: R and D, 412. Page 187." font-family="Inter,Arial,sans-serif"><rect x="22" y="6" width="150" height="206" rx="7" fill="#C93A10"/><rect x="12" y="12" width="150" height="206" rx="7" fill="#FFD9CB"/><rect x="2" y="18" width="150" height="206" rx="7" fill="#fff"/>
+<rect x="18" y="36" width="78" height="9" rx="3" fill="#0E1B3D"/><g fill="#D5E3F0"><rect x="18" y="56" width="118" height="6" rx="3"/><rect x="18" y="68" width="104" height="6" rx="3"/></g>
+<g font-size="13" fill="#0E1B3D"><text x="18" y="102">Sales</text><text x="136" y="102" text-anchor="end">6,120</text><text x="18" y="124">Staff</text><text x="136" y="124" text-anchor="end">1,935</text><rect x="12" y="132" width="130" height="22" rx="4" fill="#8FD0FF"/><text x="18" y="147" font-weight="700">R&amp;D</text><text x="136" y="147" font-weight="700" text-anchor="end">412</text><text x="18" y="172">Rent</text><text x="136" y="172" text-anchor="end">88</text><text x="77" y="212" font-weight="700" text-anchor="middle">187</text></g>
+</svg><div><p>How much went into R&amp;D?</p><p class="a"><b>₹412 crore</b>Page 187</p><p>What’s the CEO’s star sign?</p><p class="a"><b>Not in the document</b></p></div></div>
+<figcaption>Made-up report and numbers, to show the idea.</figcaption></figure>
+<div class="io"><div><b>You give it</b>A long PDF and a question</div><div><b>It gives back</b>The answer and its page, or “not in the document”</div></div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 2</span></div></section>
+
+<section class="pg split"><div><h2>How it works</h2>
+<p class="lead">You can’t send 300 pages to an AI for every question. So you store them once, and only pull out the few parts that matter.</p><div class="key"><span style="--c:#BFE3FF">Code you write</span><span style="--c:#FFD9CB">AI model</span><span style="--c:#0E1B3D">Storage</span><span style="--c:#fff;--b:#0E1B3D">What goes in or out</span></div></div>
+<figure class="dia"><svg viewBox="0 0 460 540" role="img" aria-label="Uploading: Docling reads the PDF, it is cut into chunks, turned into numbers and stored in Qdrant. Asking: the question searches Qdrant for 30 chunks, a reranker keeps 5, an LLM answers and the page is checked." font-family="Inter,Helvetica,Arial,sans-serif" fill="#0E1B3D"><defs><marker id="p2a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0E1B3D"/></marker><marker id="p2h" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#F04E1F"/></marker></defs><text x="105.0" y="15" class="t" font-size="14.5" font-weight="800" text-anchor="middle">When you upload</text><text x="355.0" y="15" class="t" font-size="14.5" font-weight="800" text-anchor="middle">When someone asks</text><rect x="2" y="30" width="202" height="62" rx="13" fill="#fff" stroke="#0E1B3D" stroke-width="2"/><text x="103.0" y="58.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">A long PDF</text><text x="103.0" y="76.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">300 pages</text><rect x="2" y="116" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="103.0" y="144.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Read it</text><text x="103.0" y="162.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">Docling: text and tables</text><rect x="2" y="202" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="103.0" y="230.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Cut into chunks</text><text x="103.0" y="248.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">keep the page number</text><rect x="2" y="288" width="202" height="62" rx="13" fill="#FFD9CB"/><text x="103.0" y="316.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Turn into numbers</text><text x="103.0" y="334.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">BGE-M3</text><rect x="2" y="374" width="202" height="62" rx="13" fill="#0E1B3D"/><text x="103.0" y="402.0" class="t" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Qdrant</text><text x="103.0" y="420.0" class="b" font-size="13.2" fill="#fff" text-anchor="middle">all the chunks</text><rect x="2" y="460" width="202" height="62" rx="13" fill="#0E1B3D"/><text x="103.0" y="488.0" class="t" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Postgres</text><text x="103.0" y="506.0" class="b" font-size="13.2" fill="#fff" text-anchor="middle">files, status, cost</text><rect x="252" y="30" width="202" height="62" rx="13" fill="#fff" stroke="#0E1B3D" stroke-width="2"/><text x="353.0" y="58.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">A question</text><text x="353.0" y="76.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">in plain words</text><rect x="252" y="116" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="353.0" y="144.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Search the chunks</text><text x="353.0" y="162.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">meaning and exact words</text><rect x="252" y="202" width="202" height="62" rx="13" fill="#FFD9CB"/><text x="353.0" y="230.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Keep the best 5</text><text x="353.0" y="248.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">BGE reranker</text><rect x="252" y="288" width="202" height="62" rx="13" fill="#FFD9CB"/><text x="353.0" y="316.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Write the answer</text><text x="353.0" y="334.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">any LLM, only those 5</text><rect x="252" y="374" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="353.0" y="402.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Check the page</text><text x="353.0" y="420.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">is that line really there?</text><rect x="252" y="460" width="202" height="62" rx="13" fill="#fff" stroke="#0E1B3D" stroke-width="2"/><text x="353.0" y="488.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Answer + page</text><text x="353.0" y="506.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">or “not in the document”</text><path d="M105.0,92V114" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2a)"/><path d="M105.0,178V200" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2a)"/><path d="M105.0,264V286" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2a)"/><path d="M105.0,350V372" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2a)"/><path d="M355.0,92V114" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2a)"/><path d="M355.0,178V200" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2a)"/><path d="M355.0,264V286" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2a)"/><path d="M355.0,350V372" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2a)"/><path d="M355.0,436V458" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2a)"/><path d="M208,405H229V147H249" fill="none" stroke="#F04E1F" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2h)"/><text transform="translate(223,277) rotate(-90)" font-size="12" font-weight="600" fill="#C42E08" text-anchor="middle">30 closest chunks</text><path d="M251,491H212" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p2a)"/><text x="231" y="482" font-size="12" font-weight="600" fill="#0E1B3D" text-anchor="middle">logs</text></svg></figure>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 2</span></div></section>
+
+<section class="pg pale"><h2>What you need</h2>
+<dl class="kit">
+<div><dt>Language</dt><dd><b>Python</b></dd></div>
+<div><dt>Data</dt><dd><b>FinanceBench.</b> 150 questions on real company filings, with answers and page numbers</dd></div>
+<div><dt>Reading PDFs</dt><dd><b>Docling.</b> It understands tables and remembers page numbers</dd></div>
+<div><dt>Search model</dt><dd><b>BGE-M3.</b> One model for both kinds of search</dd></div>
+<div><dt>Reranker</dt><dd><b>bge-reranker-v2-m3</b></dd></div>
+<div><dt>LLM</dt><dd><b>Claude, GPT, Gemini</b> or a local one. Keep it easy to swap</dd></div>
+<div><dt>Databases</dt><dd><b>Qdrant</b> for chunks, <b>Postgres</b> for files, questions and cost</dd></div>
+<div><dt>Back end</dt><dd><b>FastAPI,</b> plus <b>Redis and RQ</b> to read PDFs in the background</dd></div>
+<div><dt>Front end</dt><dd><b>Streamlit.</b> Answer on one side, the PDF page on the other</dd></div>
+<div><dt>Computer</dt><dd>A laptop with <b>Docker.</b> A GPU makes it faster</dd></div>
+</dl>
+<div class="first" style="background:#fff"><b>Learn first:</b> how to make a small API with FastAPI, and what an embedding is (text turned into numbers, so similar things sit close together).</div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 2</span></div></section>
+
+<section class="pg"><h2>How to build it</h2>
+<ol class="steps">
+<li><b>Read one PDF</b>Run Docling on one report. Open the result and check three tables with your own eyes.</li>
+<li><b>Cut it into chunks</b>Docling has a chunker built in. Make sure every chunk keeps its page number and heading.</li>
+<li><b>Store the chunks</b>BGE-M3 gives you two versions of each chunk: one for meaning, one for exact words. Save both in Qdrant.</li>
+<li><b>Search both ways</b>Meaning finds “profit” when you ask about “earnings”. Exact words find “Note 14”. Qdrant can join the two lists. Take the top 30.</li>
+<li><b>Keep the best 5</b>A reranker reads your question next to each chunk and sorts them again. It’s slower, but more careful.</li>
+<li><b>Get the answer</b>Ask the LLM for the answer, the page, and the exact line it used. If that line isn’t on that page, say “not in the document”.</li>
+<li><b>Turn it into an API</b>Reading a long PDF is slow, so do it in the background and let people check on it.</li>
+</ol>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 2</span></div></section>
+
+<section class="pg split"><div><h2>What the API looks like</h2>
+<p class="lead">Three calls are enough. Upload the file, check if it’s ready, then ask.</p></div>
+<div><pre><u>POST</u> /documents
+<i># send the PDF, get an id right away</i>
+{ "id": "doc_81", "status": "reading" }</pre>
+<pre><u>GET</u> /documents/doc_81
+<i># is it done yet?</i>
+{ "status": "ready", "pages": 304 }</pre>
+<pre><u>POST</u> /documents/doc_81/questions
+{ "question": "How much went into R&amp;D?" }
+
+<i># what comes back</i>
+{
+  "answer": "₹412 crore",
+  "page": 187,
+  "quote": "R&amp;D 412",
+  "found": true
+}</pre>
+<p class="small" style="margin-top:12px">When the answer isn’t there, send <code>"found": false</code> with no answer and no page. The app using your API can rely on that.</p></div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 2</span></div></section>
+
+<section class="pg split"><div><h2>How to check it’s good</h2>
+<p class="lead">Build four versions and ask all of them the same questions. Then you can show which one works, instead of guessing. Orange marks what’s new each time.</p>
+<ul class="vers">
+<li><b>Plain</b><div class="chain"><span>Search by meaning</span><span class="o">LLM</span></div></li>
+<li><b>Both searches</b><div class="chain"><span>Search by meaning</span><span class="n">+ exact words</span><span class="o">LLM</span></div></li>
+<li><b>Both, then reranked</b><div class="chain"><span>Search by meaning</span><span>+ exact words</span><span class="n">+ reranker</span><span class="o">LLM</span></div></li>
+<li><b>Page pictures</b><div class="chain"><span class="n">Search images of pages</span><span class="o">LLM that can see</span></div></li>
+</ul></div>
+<div><table><thead><tr><th>Version</th><th>Right page</th><th>Right answer</th><th>Cost each</th></tr></thead><tbody>
+<tr><td>Plain</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr><tr><td>Both</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr><tr><td>Reranked</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr><tr><td>Pictures</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr></tbody></table>
+<p class="small" style="margin-top:10px">Check “right page” first. If the search missed the page, the LLM had no chance.</p></div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 2</span></div></section>
+
+<section class="pg pale"><h2>What can go wrong</h2>
+<ul class="trip">
+<li><b>Page numbers can be off by one</b>FinanceBench counts pages from 0. Docling counts from 1. Fix that before you score anything. The number printed on the page can be different again.</li>
+<li><b>Tables lose their headings</b>If a table gets cut in half, the second half is just numbers. Repeat the heading row in every piece, and keep notes like “in millions”.</li>
+<li><b>You never test “not in the document”</b>FinanceBench questions come with answers. Write about 30 of your own that the PDF can’t answer, and see if your API admits it.</li>
+<li><b>Old ColPali tutorials</b>ColPali is the page picture method. Its <code>colpali-engine</code> package is now deprecated, and the authors point to Sentence Transformers version 6. You’ll want a GPU for this one.</li>
+<li><b>FinanceBench is for non-commercial use</b>It’s fine for learning. Don’t put it inside a paid product.</li>
+</ul>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 2</span></div></section>
+
+<section class="pg"><h2>When you’re done</h2>
+<div class="end" style="margin-top:18px">
+<div><h3>Who’s asking for this</h3><p><a href="https://freehire.me/jobs/machine-learning-engineer-llm-rag-quest-global-awzbvzlu">Quest Global, Machine Learning Engineer: LLM &amp; RAG</a> (Thiruvananthapuram, November 2026). They want chunking, reranking, evaluation and work with complex PDFs.</p></div>
+<div class="box"><h3>For your resume</h3><p>Built an API that answers questions about 300-page PDFs and gives the page number. Tested four search methods on 150 questions from real company filings. The best one found the right page <span class="nb"><span class="blank"></span>%</span> of the time, up from <span class="nb"><span class="blank"></span>%,</span> at <span class="nb">₹<span class="blank"></span></span> per question.</p></div>
+<div><h3>Be ready to answer</h3><ul class="ask"><li>Why not just send the whole PDF to the LLM?</li><li>What did the reranker improve, and was it worth the extra time?</li><li>How do you stop it from making up an answer?</li><li>Which questions does it still get wrong?</li></ul></div>
+<div><h3>Want to go further?</h3><p>Let people ask about two reports at once, like “did R&amp;D go up since last year?”</p></div>
+</div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 2</span></div></section>
+
+<!-- PROJECT 3 -->
+<section class="pg open navy" id="p3">
+<div class="top"><p class="tag">Project 3</p><h2>Contract review skill</h2>
+<p class="say">Ask an AI to review the same contract twice and you can get two different reviews. You’ll build a Claude skill that follows the same careful steps every time.</p></div>
+<figure class="art"><div class="deal"><div class="paper"><i style="width:48%;background:var(--ink)"></i><i></i><i style="width:82%"></i><p><b>7. Renewal</b>This renews for 3 years unless you cancel 180 days before it ends.</p><i></i><i style="width:70%"></i></div><div class="note"><p><b class="r">Risky</b>Forget to cancel 6 months early and you’re stuck for 3 more years.</p><p><b>Safer</b>“Renews for 1 year. Either side can cancel with 30 days’ notice.”</p></div></div>
+<figcaption>Made-up clause, to show the idea.</figcaption></figure>
+<div class="io"><div><b>You give it</b>A contract in Word</div><div><b>It gives back</b>The same file, with risky parts marked, why, and safer wording</div></div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 3</span></div></section>
+
+<section class="pg split"><div><h2>How it works</h2>
+<p class="lead">A skill is just a folder. It tells Claude what to do, and gives it scripts for the parts that must never vary.</p><div class="key"><span style="--c:#BFE3FF">Files and scripts you write</span><span style="--c:#FFD9CB">AI model</span><span style="--c:#fff;--b:#0E1B3D">What goes in or out</span></div></div>
+<figure class="dia"><svg viewBox="0 0 460 536" role="img" aria-label="The skill folder on the left holds SKILL.md, a playbook and three scripts. Each file is used by one step on the right: number the paragraphs, check each clause, check the quotes, add Word comments, then a person reads it." font-family="Inter,Helvetica,Arial,sans-serif" fill="#0E1B3D"><defs><marker id="p3a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#0E1B3D"/></marker><marker id="p3h" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#F04E1F"/></marker></defs><text x="105.0" y="15" class="t" font-size="14.5" font-weight="800" text-anchor="middle">What’s in the folder</text><text x="355.0" y="15" class="t" font-size="14.5" font-weight="800" text-anchor="middle">What happens</text><rect x="2" y="30" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="103.0" y="58.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">SKILL.md</text><text x="103.0" y="76.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">the steps, in order</text><rect x="2" y="116" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="103.0" y="152.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">read_contract.py</text><rect x="2" y="202" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="103.0" y="230.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">playbook.md</text><text x="103.0" y="248.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">risky vs safer</text><rect x="2" y="288" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="103.0" y="324.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">check_quotes.py</text><rect x="2" y="374" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="103.0" y="410.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">add_comments.py</text><rect x="252" y="30" width="202" height="62" rx="13" fill="#fff" stroke="#0E1B3D" stroke-width="2"/><text x="353.0" y="58.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">You ask for a review</text><text x="353.0" y="76.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">and share a Word file</text><rect x="252" y="116" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="353.0" y="144.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Number paragraphs</text><text x="353.0" y="162.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">so nothing gets lost</text><rect x="252" y="202" width="202" height="62" rx="13" fill="#FFD9CB"/><text x="353.0" y="230.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Check every clause</text><text x="353.0" y="248.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">Claude, one by one</text><rect x="252" y="288" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="353.0" y="316.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Is each quote real?</text><text x="353.0" y="334.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">word for word</text><rect x="252" y="374" width="202" height="62" rx="13" fill="#BFE3FF"/><text x="353.0" y="402.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">Mark up the file</text><text x="353.0" y="420.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">comments in Word</text><rect x="252" y="460" width="202" height="62" rx="13" fill="#fff" stroke="#0E1B3D" stroke-width="2"/><text x="353.0" y="488.0" class="t" font-size="15" font-weight="700" fill="#0E1B3D" text-anchor="middle">A person reads it</text><text x="353.0" y="506.0" class="b" font-size="13.2" fill="#0E1B3D" text-anchor="middle">and makes the call</text><path d="M355.0,92V114" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p3a)"/><path d="M355.0,178V200" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p3a)"/><path d="M355.0,264V286" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p3a)"/><path d="M355.0,350V372" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p3a)"/><path d="M355.0,436V458" fill="none" stroke="#0E1B3D" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p3a)"/><path d="M251,61H212" fill="none" stroke="#F04E1F" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p3h)"/><text x="231" y="52" font-size="12" font-weight="600" fill="#C42E08" text-anchor="middle">opens</text><path d="M208,147H249" fill="none" stroke="#F04E1F" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p3h)"/><text x="230" y="138" font-size="12" font-weight="600" fill="#C42E08" text-anchor="middle">used</text><path d="M208,233H249" fill="none" stroke="#F04E1F" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p3h)"/><text x="230" y="224" font-size="12" font-weight="600" fill="#C42E08" text-anchor="middle">read</text><path d="M208,319H249" fill="none" stroke="#F04E1F" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p3h)"/><text x="230" y="310" font-size="12" font-weight="600" fill="#C42E08" text-anchor="middle">used</text><path d="M208,405H249" fill="none" stroke="#F04E1F" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#p3h)"/><text x="230" y="396" font-size="12" font-weight="600" fill="#C42E08" text-anchor="middle">used</text><path d="M432,288V267" fill="none" stroke="#F04E1F" stroke-width="2.2" stroke-dasharray="4 4" marker-end="url(#p3h)"/><text x="424" y="280" font-size="12" font-weight="600" fill="#C42E08" text-anchor="end">no? redo</text></svg></figure>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 3</span></div></section>
+
+<section class="pg pale"><h2>What you need</h2>
+<dl class="kit">
+<div><dt>Languages</dt><dd><b>Plain English in Markdown</b> for the skill, <b>Python</b> for the scripts</dd></div>
+<div><dt>AI</dt><dd><b>Claude Code,</b> which can load your skill from a folder</dd></div>
+<div><dt>Data</dt><dd><b>CUAD.</b> 510 real contracts, with 41 types of clause marked by hand</dd></div>
+<div><dt>Word files</dt><dd><b>python-docx</b> to add comments. For tracked changes, see how Anthropic’s <b>docx skill</b> does it</dd></div>
+<div><dt>Testing</dt><dd><b>skill-creator,</b> Anthropic’s own skill for building and testing skills</dd></div>
+<div><dt>Database</dt><dd><b>None.</b> A folder of files, and a CSV for your test scores</dd></div>
+<div><dt>Back end</dt><dd><b>None.</b> Claude runs the steps</dd></div>
+<div><dt>Front end</dt><dd><b>Word.</b> People open the file and read the comments</dd></div>
+<div><dt>Optional</dt><dd>Want a website? Add an upload page with <b>FastAPI</b> and the <b>Claude API</b></dd></div>
+</dl>
+<div class="first" style="background:#fff"><b>Learn first:</b> how to write clear instructions, and how to read and write a file in Python. You don’t need a law degree, but do read a few contracts.</div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 3</span></div></section>
+
+<section class="pg split"><div><h2>What the folder looks like</h2>
+<p class="lead">Keep the main file short. Claude opens the others only when it needs them.</p>
+<pre>contract-review/
+├── SKILL.md            <i>the steps</i>
+├── references/
+│   └── playbook.md     <i>risky vs safer</i>
+└── scripts/
+    ├── read_contract.py
+    ├── check_quotes.py
+    └── add_comments.py</pre></div>
+<div><h3 class="sk" style="margin-top:18px">A short version of SKILL.md</h3>
+<pre>---
+name: contract-review
+description: Reviews a Word contract and marks
+  risky clauses with safer wording. Use when
+  someone shares a contract to check.
+---
+1. Run scripts/read_contract.py on the file.
+2. Open references/playbook.md.
+3. Go through every clause type in it. For
+   each, write: found or not, the exact quote,
+   why it’s risky, and safer wording.
+4. Run scripts/check_quotes.py. Fix any quote
+   that isn’t in the contract.
+5. Run scripts/add_comments.py.</pre>
+<p class="small" style="margin-top:12px">Put the folder in <code>~/.claude/skills/</code> and type <code>/contract-review</code> to use it.</p></div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 3</span></div></section>
+
+<section class="pg"><h2>How to build it</h2>
+<ol class="steps">
+<li><b>Choose whose side you’re on</b>A clause that’s bad for the buyer can be great for the seller. Pick one, like a small company buying software.</li>
+<li><b>Choose 10 clauses</b>41 is too many to start with. Try auto-renewal, liability limits, who owns the work, non-compete, and ending the contract early.</li>
+<li><b>Write the playbook</b>For each clause, write what’s fine, what’s risky, and safer wording you’d suggest. This is the real work.</li>
+<li><b>Write three tests</b>Take three contracts and note what a good review should catch. Do this before you write the skill.</li>
+<li><b>Write SKILL.md and the scripts</b>Claude does the reading and judging. Scripts do the parts that must be exact.</li>
+<li><b>Read every comment</b>Try it on five contracts. When it gets something wrong, fix the playbook and run it again.</li>
+<li><b>Run the real test</b>Use 30 contracts it has never seen, once with the skill and once without.</li>
+</ol>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 3</span></div></section>
+
+<section class="pg split"><div><h2>How to check it’s good</h2>
+<p class="lead">Give Claude the same 30 contracts, with your skill and without it. Then count three things.</p>
+<div class="slide"><h3>Say a contract has 10 marked clauses</h3><div class="dots"><div>Found<span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div><div class="m">Missed<span><i></i><i></i></span></div><div class="f">False alarm<span><i></i></span></div></div>
+<p class="small" style="margin-top:12px">A false alarm is when it marks a clause that isn’t there. Made-up numbers.</p></div></div>
+<div><table><thead><tr><th>Across 30 contracts</th><th>Without skill</th><th>With skill</th></tr></thead><tbody>
+<tr><td>Clauses found</td><td class="fill"></td><td class="fill"></td></tr><tr><td>Clauses missed</td><td class="fill"></td><td class="fill"></td></tr><tr><td>False alarms</td><td class="fill"></td><td class="fill"></td></tr><tr><td>Time and tokens</td><td class="fill"></td><td class="fill"></td></tr></tbody></table>
+<p class="small" style="margin-top:10px">skill-creator can run the with and without test for you. It tracks pass rate, time and tokens. You still write what counts as a pass.</p></div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 3</span></div></section>
+
+<section class="pg pale"><h2>What can go wrong</h2>
+<ul class="trip">
+<li><b>CUAD isn’t in Word</b>The contracts come as PDF and text files. Write a small script that turns the text into .docx before you start.</li>
+<li><b>CUAD doesn’t tell you what’s risky</b>It only marks which clauses are there. Use it to check that your skill finds them. For the risk part, ask someone who reads contracts to look at five reviews.</li>
+<li><b>Claude can misquote</b>Sometimes it will quote a line that isn’t quite in the contract. That’s why a script checks every quote, word for word.</li>
+<li><b>The skill never gets used</b>Claude reads the description to decide when to use a skill. If yours is vague, it gets skipped. Say what it does and when to use it.</li>
+<li><b>Real contracts are private</b>Don’t use a client’s contract for practice. And tell people clearly that this helps a lawyer, it doesn’t replace one.</li>
+</ul>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 3</span></div></section>
+
+<section class="pg"><h2>When you’re done</h2>
+<div class="end" style="margin-top:18px">
+<div><h3>Who’s asking for this</h3><p><a href="https://freehire.me/jobs/ai-engineer-ai-senior-engineer-healthrecon-connect-eypcnfu4">Healthrecon Connect, AI Engineer</a> (remote in India, November 2026). They want people who can extend AI agents with custom skills, subagents and MCP servers.</p></div>
+<div class="box"><h3>For your resume</h3><p>Built a Claude skill that reviews Word contracts and suggests safer wording. On 30 real contracts it found <span class="nb"><span class="blank"></span>%</span> of the marked clauses, compared with <span class="nb"><span class="blank"></span>%</span> without the skill, with <span class="nb"><span class="blank"></span></span> false alarms per contract.</p></div>
+<div><h3>Be ready to answer</h3><ul class="ask"><li>Why a skill, and not one long prompt?</li><li>What did you leave to Claude, and what did you put in a script?</li><li>How do you know the skill made it better?</li><li>What happens if it misses a risky clause?</li></ul></div>
+<div><h3>Want to go further?</h3><p>Make a second playbook for the seller’s side, and let the user choose.</p></div>
+</div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span>Project 3</span></div></section>
+
+<!-- END -->
+<section class="pg sky last" id="resume"><h2>Before you share it</h2>
+<ul class="check" style="margin-top:16px">
+<li>The README starts with what it does, in two lines, and a one-minute video.</li>
+<li>Your architecture diagram is in there. Redraw mine to match what you really built.</li>
+<li>There’s a table with your own numbers, even if they aren’t great.</li>
+<li>You list a few things it still gets wrong, and why.</li>
+<li>A friend followed your steps and got it running.</li>
+<li>There are no API keys or private files in the repo.</li>
+</ul>
+<div class="bye"><alaap-avatar pose="thumbs-up"></alaap-avatar></div>
+</section>
+
+<section class="pg" id="links"><h2>All the links</h2>
+<div class="links">
+<section><h3>Brand safety AI</h3><ul>
+<li><a href="https://huggingface.co/datasets/onullusoy/harmful-contents">harmful-contents</a>, 5,153 images, non-commercial</li>
+<li><a href="https://huggingface.co/datasets/yiting/UnsafeBench">UnsafeBench</a>, 6,098 safe and 4,048 unsafe images, research only</li>
+<li><a href="https://ai.google.dev/gemma/docs/shieldgemma/model_card_2">ShieldGemma 2</a>, Google’s safety model</li>
+<li><a href="https://github.com/huggingface/pytorch-image-models">timm</a> and <a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a></li>
+<li><a href="https://developers.google.com/youtube/terms/developer-policies">YouTube API rules</a></li></ul></section>
+<section><h3>300-page PDF API</h3><ul>
+<li><a href="https://github.com/patronus-ai/financebench">FinanceBench</a>, 150 questions with the PDFs, non-commercial</li>
+<li><a href="https://github.com/docling-project/docling">Docling</a> and <a href="https://github.com/qdrant/qdrant">Qdrant</a>, both open source</li>
+<li><a href="https://github.com/FlagOpen/FlagEmbedding">BGE-M3 and the BGE reranker</a></li>
+<li><a href="https://github.com/illuin-tech/colpali">ColPali</a>, for searching page pictures</li></ul></section>
+<section><h3>Contract review skill</h3><ul>
+<li><a href="https://zenodo.org/records/4595826">CUAD</a>, by The Atticus Project. Free to use (CC BY 4.0) if you credit them</li>
+<li><a href="https://github.com/anthropics/skills">Anthropic’s skills repo</a>, with the docx skill and skill-creator</li>
+<li><a href="https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills">How to test a skill</a></li>
+<li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Anthropic’s tips for writing skills</a></li></ul></section>
+</div>
+<p class="small" style="margin-top:18px">Put together in December 2026. Job posts close quickly, and tools and licences change, so check the page before you rely on it.</p>
+<div class="tagme"><p>Built one of these? Tag me.</p><a class="ig" href="https://www.instagram.com/_alaap_dhall_/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>@_alaap_dhall_</a></div>
+<div class="foot"><a href="https://www.instagram.com/_alaap_dhall_/">@_alaap_dhall_</a><span></span></div></section>
+
+<script>
+/*!
+ * <alaap-avatar> : a rigged, animated SVG character. No dependencies.
+ *
+ *   Load this file with a script tag (or paste it inside one), then use the
+ *   alaap-avatar element anywhere:  pose="explain" talk
+ *
+ * Attributes
+ *   pose   name of a pose (AlaapAvatar.poses)
+ *   mood   overrides the pose's own face (AlaapAvatar.moods)
+ *   seq    "wave:2, explain:4, point-right:2"  loops through poses (seconds each)
+ *   talk   mouth moves as if speaking
+ *   flip   swaps left and right (text on props stays readable)
+ *   reach  "dx,dy"  moves the gesturing hand: +dx is outward, -dy is up (rig units, avatar is 1240 wide)
+ *   crop   full (default) | bust | head | peek
+ *   prop   none | laptop | sign | mug | phone | marker    (overrides the pose's prop)
+ *   sign   text on the sign, "|" breaks a line
+ *   fx     none | question | idea | spark | alert | sweat | love
+ *   sticker  white die-cut outline, for dark or busy backgrounds
+ *   still  freeze at one good frame
+ *
+ * Everything is a pure function of time, so a frame can be rendered exactly:
+ *   el.seek(seconds)   el.duration   AlaapAvatar.seekAll(seconds)
+ */
+(() => {
+'use strict';
+const NS = 'http://www.w3.org/2000/svg', TAU = Math.PI * 2, RAD = Math.PI / 180;
+const { sin, cos, abs, max, min, hypot, atan2, acos, round } = Math;
+const clamp = (v, a = 0, b = 1) => max(a, min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const n = v => +v.toFixed(2);
+
+const C = {
+  skin: '#F2C19C', lite: '#FBD9BC', shade: '#DD9F7A', deep: '#BE7855', line: '#6E3B2A', blush: '#E98A72',
+  lipTop: '#C4705F', lipLow: '#DE8E7E', mouth: '#431318', tongue: '#D9675F', teeth: '#FFFDF8',
+  hair: '#18161C', hairHi: '#4A4757', beard: '#2A2326',
+  knit: '#26242D', knitHi: '#464252', knitLow: '#17161B', knitLine: '#08070A',
+  iris: '#4B2E1E', pupil: '#140C09', peach: 'var(--avatar-accent,#E07A5F)', sand: '#D9C5B2', egg: 'var(--avatar-paper,#F4F1DE)', gold: '#F2B84B', brown: 'var(--avatar-ink,#2C1810)'
+};
+
+/* ───────────── state ─────────────
+   One flat bag of numbers describes the whole character. Poses and moods are partial bags,
+   which is what lets any pose blend into any other. */
+const BASE = {
+  // head and body
+  yaw: 0, pitch: 0, roll: 0, hx: 0, hy: 0, lean: 0, by: 0, shL: 0, shR: 0,
+  // face: eye open, squint, gaze, brow raise L/R, brow inner (+ worried, - stern), mouth width/open/curve/skew
+  eo: 1, el: 1, er: 1, sq: .15, gx: 0, gy: 0, bl: 0, br: 0, bi: 0, mw: 74, mo: .26, mc: .95, ms: 0, blush: .35,
+  // arms. x,y wrist; r hand angle (0 = fingers up); f palm(+1)/back(-1); b elbow side; u,l bone length; s hand size
+  Lx: -318, Ly: 1010, Lr: -176, Lf: -1, Lb: -1, Lu: 1, Ll: 1, Ls: 1,
+  Rx: 318, Ry: 1010, Rr: 176, Rf: -1, Rb: -1, Ru: 1, Rl: 1, Rs: 1,
+  // fingers: curl of index, middle, ring, little; spread; thumb angle, bend, over-the-fist; index hook (for OK sign)
+  L1: .25, L2: .3, L3: .35, L4: .4, Lp: .1, Lt: 34, Lk: 8, Lo: 0, Lh: 0,
+  R1: .25, R2: .3, R3: .35, R4: .4, Rp: .1, Rt: 34, Rk: 8, Ro: 0, Rh: 0
+};
+const HANDS = {        // 1   2   3   4   spread thumb bend over hook
+  relax:  [.2, .26, .32, .36, .15, 34, 8, 0, 0],
+  open:   [0, 0, 0, .02, 1, 52, -6, 0, 0],
+  flat:   [.03, .02, .03, .06, .15, 40, -4, 0, 0],
+  cup:    [.16, .2, .24, .26, .55, 56, 0, 0, 0],
+  point:  [0, 1, 1, 1, 0, 6, -62, 1, 0],
+  two:    [0, 0, 1, 1, .9, 4, -66, 1, 0],
+  three:  [0, 0, 0, 1, .9, -4, -58, 1, 0],
+  fist:   [1, 1, 1, 1, 0, 8, -70, 1, 0],
+  thumb:  [1, 1, 1, 1, 0, 84, 14, 0, 0],
+  ok:     [.1, .05, .02, 0, .9, 26, -34, 0, 1],
+  grip:   [.8, .82, .84, .86, 0, 50, -30, 0, 0],
+  chin:   [.08, .96, 1, 1, 0, 4, -24, 0, 0],
+  wrap:   [.12, .14, .18, .24, .1, 34, 0, 0, 0]
+};
+const hand = (side, shape, o = {}) => {
+  const k = ['1', '2', '3', '4', 'p', 't', 'k', 'o', 'h'], out = {};
+  HANDS[shape].forEach((v, i) => out[side + k[i]] = v);
+  for (const q in o) out[side + q] = o[q];
+  return out;
+};
+
+const MOODS = {
+  happy:    { eo: 1, sq: .2, bl: 4, br: 4, bi: 8, mw: 76, mo: .27, mc: 1, blush: .4 },
+  neutral:  { eo: 1, sq: .05, bl: 3, br: 3, bi: 8, mw: 56, mo: 0, mc: .3, blush: .25 },
+  smile:    { eo: .98, sq: .22, bl: 4, br: 4, bi: 8, mw: 68, mo: 0, mc: 1, blush: .4 },
+  excited:  { eo: 1.14, sq: .1, bl: 16, br: 16, bi: 2, mw: 78, mo: .78, mc: 1, blush: .55 },
+  laugh:    { eo: .06, sq: 1, bl: 12, br: 12, bi: 2, mw: 82, mo: .9, mc: 1.1, blush: .65 },
+  serious:  { eo: .86, sq: .2, bl: -5, br: -5, bi: -9, mw: 52, mo: 0, mc: -.12, blush: .15 },
+  curious:  { eo: 1.04, sq: .05, bl: -2, br: 20, bi: 0, mw: 46, mo: 0, mc: .3, ms: .4, blush: .3 },
+  smug:     { eo: .86, sq: .3, bl: 1, br: 17, bi: 2, mw: 62, mo: 0, mc: .75, ms: 1, blush: .35 },
+  worried:  { eo: 1.05, sq: 0, bl: 4, br: 4, bi: 17, mw: 52, mo: .1, mc: -.6, blush: .2 },
+  sad:      { eo: .78, sq: 0, bl: -2, br: -2, bi: 19, mw: 48, mo: 0, mc: -.95, blush: .15 },
+  shocked:  { eo: 1.34, sq: 0, bl: 26, br: 26, bi: 6, mw: 40, mo: .95, mc: -.1, blush: .25 },
+  angry:    { eo: .84, sq: .4, bl: -8, br: -8, bi: -19, mw: 58, mo: .16, mc: -.7, blush: .4 },
+  wink:     { eo: 1, el: 1, er: .04, sq: .35, bl: 10, br: -3, bi: 0, mw: 72, mo: .22, mc: 1.05, ms: .5, blush: .5 },
+  cringe:   { eo: .05, sq: .2, bl: -4, br: -4, bi: -8, mw: 66, mo: .2, mc: -.5, blush: .3 }
+};
+
+/* Each pose: mood + state (s) + optional looping motion (m). `u` runs 0→1 over one ~4s loop;
+   motion uses whole numbers of cycles so every exported loop is seamless. */
+const W = (u, k = 1, ph = 0) => sin(TAU * (u * k + ph));
+const beat = (u, k = 1, ph = 0) => { const v = W(u, k, ph); return v > 0 ? v * v : 0; };
+const POSES = {
+  idle: { mood: 'happy', s: {} },
+  wave: { mood: 'happy', s: { Lb: -1, Rb: 1, Rx: 452, Ry: 205, Rr: 8, Rf: 1, Ru: .76, roll: 4, yaw: .15, ...hand('R', 'open') },
+    m: (p, u) => { const w = W(u, 4); p.Rr += 13 * w; p.Rx += 36 * w; p.roll += 1.5 * W(u, 2); } },
+  explain: { mood: 'happy', s: { Lb: 1, Rb: 1, Lx: -402, Ly: 575, Lr: -30, Lf: 1, Rx: 418, Ry: 520, Rr: 28, Rf: 1, Lu: .8, Ll: .82, Ru: .8, Rl: .84,
+      ...hand('L', 'cup'), ...hand('R', 'cup') },
+    m: (p, u) => { const a = beat(u, 2), b = beat(u, 2, .5); p.Ry -= 58 * a; p.Rx += 26 * a; p.Rr += 9 * a; p.Ly -= 58 * b; p.Lx -= 26 * b; p.Lr -= 9 * b;
+      p.yaw += .32 * (a - b); p.roll += 2.5 * (a - b); p.R1 -= .1 * a; p.L1 -= .1 * b; p.br += 8 * a; p.bl += 8 * b; } },
+  'point-up': { mood: 'happy', s: { Lb: -1, Rb: 1, Rx: 432, Ry: 250, Rr: 5, Rf: 1, Ru: .7, br: 14, bl: 6, yaw: .12, roll: -2, ...hand('R', 'point') },
+    m: (p, u) => { const a = beat(u, 2); p.Ry -= 34 * a; p.Rr += 5 * a; p.pitch -= .14 * a; p.br += 7 * a; } },
+  'point-right': { mood: 'happy', s: { Rx: 505, Ry: 455, Rr: 80, Rf: 1, Rb: 1, Ru: .52, Rl: .74, yaw: .62, roll: 2, gx: .75, gy: .1, lean: -1.5, ...hand('R', 'point') },
+    m: (p, u) => { const a = beat(u, 2); p.Rx += 24 * a; p.Ry -= 6 * a; const g = clamp(1.6 * W(u, 1, .1) + .6); p.gx = lerp(-.15, p.gx, g); p.yaw = lerp(.22, p.yaw, g); } },
+  'point-down': { mood: 'happy', s: { Rx: 405, Ry: 650, Rr: 176, Rf: -1, Rb: -1, Ru: .66, Rl: .4, yaw: .35, pitch: .35, gx: .45, gy: .8, ...hand('R', 'point', { t: 24, k: -40, o: 0 }) },
+    m: (p, u) => { const a = beat(u, 3); p.Ry += 34 * a; p.pitch += .1 * a; } },
+  present: { mood: 'happy', s: { Rx: 490, Ry: 470, Rr: 58, Rf: 1, Rb: 1, Ru: .5, Rl: .72, yaw: .5, gx: .5, roll: 3, lean: -1, ...hand('R', 'cup', { 1: .06, 2: .08, 3: .12, 4: .16, p: .5 }) },
+    m: (p, u) => { const a = beat(u, 1); p.Ry -= 30 * a; p.Rr -= 8 * a; p.gx = lerp(p.gx, -.1, beat(u, 1, .5)); p.yaw = lerp(p.yaw, .15, beat(u, 1, .5)); } },
+  think: { mood: 'curious', fx: 'question', s: { Rx: 66, Ry: 430, Rr: -2, Rf: -1, Rb: -1, Ru: .92, Rl: 1.24, Lx: 118, Ly: 742, Lr: 78, Lf: -1, Lb: -1, Lu: .9, Ll: 1.3, Ls: .95,
+      yaw: -.2, pitch: -.22, roll: -5, gx: -.7, gy: -.7, ...hand('R', 'chin'), ...hand('L', 'relax') },
+    m: (p, u) => { p.R1 += .12 * beat(u, 4); p.gx += .35 * W(u, 1); p.roll += 1.6 * W(u, 1, .2); } },
+  facepalm: { mood: 'cringe', fx: 'sweat', s: { Lb: -1, Rb: 1, Rx: 178, Ry: 168, Rr: -52, Rf: -1, Rb: 1, Rl: 1.02, pitch: .5, roll: 7, hy: 14, ...hand('R', 'flat', { p: .5 }) },
+    m: (p, u) => { p.yaw += .34 * W(u, 2); p.Rx += 9 * W(u, 2); p.roll += 2 * W(u, 2); } },
+  shrug: { mood: 'worried', s: { Lb: 1, Rb: 1, Lx: -478, Ly: 490, Lr: -58, Lf: 1, Rx: 478, Ry: 490, Rr: 58, Rf: 1, Lu: .8, Ll: .82, Ru: .8, Rl: .82, shL: 26, shR: 26, hy: 10, roll: 7, mw: 60, mc: -.4, mo: 0,
+      ...hand('L', 'cup', { p: .8 }), ...hand('R', 'cup', { p: .8 }) },
+    m: (p, u) => { const a = beat(u, 1); p.shL += 16 * a; p.shR += 16 * a; p.Ly -= 28 * a; p.Ry -= 28 * a; p.roll += 3 * a; p.yaw += .2 * W(u, 1, .25); } },
+  'thumbs-up': { mood: 'wink', s: { Rx: 425, Ry: 535, Rr: 62, Rf: 1, Rb: 1, Ru: .78, Rl: .84, Rs: 1.12, roll: 5, yaw: .1, ...hand('R', 'thumb') },
+    m: (p, u) => { const a = beat(u, 2); p.Ry -= 26 * a; p.Rt += 6 * a; const w = clamp(2.2 * W(u, 1, -.05)); p.er = lerp(1, .04, w); } },
+  celebrate: { mood: 'laugh', fx: 'spark', s: { Lb: 1, Rb: 1, Lx: -400, Ly: 100, Lr: 4, Lf: 1, Lu: .9, Ru: .9, Rx: 400, Ry: 100, Rr: -4, Rf: 1, shL: 14, shR: 14, pitch: -.2, ...hand('L', 'fist'), ...hand('R', 'fist') },
+    m: (p, u) => { const a = abs(W(u, 2)); p.by -= 30 * a; p.Ly -= 44 * a; p.Ry -= 44 * a; p.roll += 4 * W(u, 2); } },
+  crossed: { mood: 'smug', s: { Lx: 176, Ly: 640, Lr: 80, Ls: 0, Lu: .84, Ll: 1.74, Lb: -1, Rx: -92, Ry: 628, Rr: -76, Rf: -1, Ru: .84, Rl: 1.5, Rb: -1, roll: -3, ...hand('R', 'flat', { 1: .12, 2: .1, 3: .12, 4: .16, t: 24 }) },
+    m: (p, u) => { p.R1 += .16 * beat(u, 4); p.R2 += .16 * beat(u, 4, .08); p.yaw += .16 * W(u, 1); } },
+  coding: { mood: 'smile', prop: 'laptop', s: { Lx: -130, Ly: 880, Lr: 120, Lf: -1, Lb: -1, Rx: 130, Ry: 880, Rr: -120, Rf: -1, Rb: -1, Lu: .98, Ll: .86, Ru: .98, Rl: .86, pitch: .34, gy: .85, hy: 6, ...hand('L', 'relax'), ...hand('R', 'relax') },
+    m: (p, u) => { p.Ly += 14 * W(u, 10); p.Ry += 14 * W(u, 10, .5); p.shL += 4 * W(u, 10); p.shR += 4 * W(u, 10, .5); p.gx = .5 * W(u, 2); const l = beat(u, 1, .6); p.gy -= .8 * l; p.pitch -= .3 * l; p.bl += 9 * l; p.br += 9 * l; } },
+  mindblown: { mood: 'shocked', fx: 'spark', s: { Lb: 1, Rb: 1, Lx: -392, Ly: 200, Lr: 4, Lf: 1, Lu: .78, Ru: .78, Rx: 392, Ry: 200, Rr: -4, Rf: 1, shL: 12, shR: 12, ...hand('L', 'open'), ...hand('R', 'open') },
+    m: (p, u) => { const a = beat(u, 2); p.Lx -= 58 * a; p.Rx += 58 * a; p.Ly -= 34 * a; p.Ry -= 34 * a; p.Lr -= 14 * a; p.Rr += 14 * a; p.pitch -= .2 * a; } },
+  one: { mood: 'happy', s: { Lb: -1, Rb: 1, Rx: 432, Ry: 260, Rr: 5, Rf: 1, Ru: .7, yaw: .1, ...hand('R', 'point') }, m: (p, u) => { p.Ry -= 24 * beat(u, 2); } },
+  two: { mood: 'happy', s: { Lb: -1, Rb: 1, Rx: 432, Ry: 260, Rr: 5, Rf: 1, Ru: .7, yaw: .1, ...hand('R', 'two') }, m: (p, u) => { p.Ry -= 24 * beat(u, 2); } },
+  three: { mood: 'happy', s: { Lb: -1, Rb: 1, Rx: 432, Ry: 260, Rr: 5, Rf: 1, Ru: .7, yaw: .1, ...hand('R', 'three') }, m: (p, u) => { p.Ry -= 24 * beat(u, 2); } },
+  stop: { mood: 'serious', fx: 'alert', s: { Rx: 322, Ry: 450, Rr: 5, Rf: 1, Rb: 1, Rs: 1.32, Ru: .66, Rl: .8, pitch: .1, ...hand('R', 'flat', { p: .4 }) },
+    m: (p, u) => { const a = beat(u, 2); p.Rs += .12 * a; p.Ry -= 14 * a; p.yaw += .22 * W(u, 2); } },
+  ok: { mood: 'smile', s: { Lb: -1, Rb: 1, Rx: 432, Ry: 280, Rr: 8, Rf: 1, Ru: .68, roll: 4, ...hand('R', 'ok') }, m: (p, u) => { const a = beat(u, 2); p.Ry -= 26 * a; p.pitch += .16 * a; } },
+  sign: { mood: 'happy', prop: 'sign', s: { Lx: -318, Ly: 745, Lr: 4, Lf: -1, Lb: -1, Rx: 318, Ry: 745, Rr: -4, Rf: -1, Rb: -1, Lu: .72, Ll: .5, Ru: .72, Rl: .5, ...hand('L', 'fist'), ...hand('R', 'fist') },
+    m: (p, u) => { const a = W(u, 1); p.Ly += 8 * a; p.Ry += 8 * a; p.gy = lerp(p.gy, .8, beat(u, 1, .5)); } },
+  coffee: { mood: 'smile', prop: 'mug', s: { Rx: 234, Ry: 450, Rr: -66, Rf: -1, Rb: 1, Ru: .52, Rl: 1.12, roll: 3, ...hand('R', 'wrap', { t: 12 }) },
+    m: (p, u) => { const a = clamp(1.7 * W(u, 1, -.12)); p.Rx = lerp(p.Rx, 196, a); p.Ry = lerp(p.Ry, 332, a); p.Rr -= 6 * a; p._tilt = 0; p.pitch -= .3 * a; p.eo = lerp(p.eo, .08, a); p.sq = lerp(p.sq, .8, a); } },
+  phone: { mood: 'smile', prop: 'phone', s: { Lb: -1, Rb: 1, Rx: 330, Ry: 520, Rr: -4, Rf: -1, Ru: .8, Rl: .8, yaw: .32, pitch: .32, gx: .6, gy: .75, roll: 3, ...hand('R', 'wrap', { p: 0, t: 26, k: 6 }) },
+    m: (p, u) => { p.Rt += 5 * W(u, 4); p.gy += .18 * W(u, 2); } },
+  write: { mood: 'smile', prop: 'marker', s: { Lb: -1, Rb: 1, Rx: 470, Ry: 270, Rr: 10, Rf: 1, Ru: .8, yaw: .6, gx: .85, gy: -.25, lean: -1.5, ...hand('R', 'grip', { 1: .62, 2: .7, t: 12, k: -40, o: 1 }) },
+    m: (p, u) => { p.Rx += 26 * W(u, 3); p.Ry += 16 * W(u, 6); p.Rr += 6 * W(u, 3); } },
+  idea: { mood: 'excited', fx: 'idea', s: { Lb: -1, Rb: 1, Rx: 432, Ry: 250, Rr: 5, Rf: 1, Ru: .7, roll: -4, gx: .35, gy: -.6, pitch: -.2, ...hand('R', 'point') },
+    m: (p, u) => { const a = beat(u, 2); p.Ry -= 38 * a; p.by -= 8 * a; } },
+  peek: { mood: 'smile', s: { hy: 0, gy: .3 }, m: (p, u) => { p.by += 26 * W(u, 1); p.gx = .8 * W(u, 1, .25); p.yaw += .3 * W(u, 1, .25); } }
+};
+POSES['point-left'] = { ...POSES['point-right'], mirror: true };
+POSES['present-left'] = { ...POSES.present, mirror: true };
+
+function mirrored(p) {
+  const o = { ...p };
+  for (const k in p) if (k[0] === 'L' || k[0] === 'R') o[(k[0] === 'L' ? 'R' : 'L') + k.slice(1)] = p[k];
+  o.Lx = -p.Rx; o.Rx = -p.Lx; o.Lr = -p.Rr; o.Rr = -p.Lr;
+  o.yaw = -p.yaw; o.roll = -p.roll; o.gx = -p.gx; o.lean = -p.lean; o.hx = -p.hx; o.ms = -p.ms;
+  o.bl = p.br; o.br = p.bl; o.el = p.er; o.er = p.el; o.shL = p.shR; o.shR = p.shL;
+  return o;
+}
+
+/* ───────────── geometry helpers ───────────── */
+// tapered capsule: the outline around two circles
+function cap(ax, ay, ra, bx, by, rb) {
+  const d = hypot(bx - ax, by - ay);
+  if (d <= abs(ra - rb) + .01) { const r = max(ra, rb), x = ra > rb ? ax : bx, y = ra > rb ? ay : by; return `M${n(x - r)},${n(y)}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`; }
+  const t = atan2(by - ay, bx - ax), f = acos((ra - rb) / d), P = (x, y, r, a) => `${n(x + r * cos(a))},${n(y + r * sin(a))}`;
+  return `M${P(ax, ay, ra, t + f)}A${n(ra)},${n(ra)} 0 ${ra > rb ? 1 : 0},1 ${P(ax, ay, ra, t - f)}L${P(bx, by, rb, t - f)}A${n(rb)},${n(rb)} 0 ${rb > ra ? 1 : 0},1 ${P(bx, by, rb, t + f)}Z`;
+}
+function elbow(sx, sy, wx, wy, a, b, dir) {
+  let dx = wx - sx, dy = wy - sy, d = hypot(dx, dy) || 1; const m = a + b - 2;
+  if (d > m) { wx = sx + dx / d * m; wy = sy + dy / d * m; dx = wx - sx; dy = wy - sy; d = m; }
+  if (d < abs(a - b) + 4) d = abs(a - b) + 4;
+  const t = atan2(dy, dx) + dir * acos(clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1));
+  return [sx + a * cos(t), sy + a * sin(t), wx, wy];
+}
+let uid = 0;
+
+/* face proportions, measured on the portrait: half widths at cheek, jaw, lower jaw, chin; chin height; head drop onto the collar */
+const KN = { sx: 1, sy: .94, wc: 178, wj: 157, wl: 119, wk: 73, ch: 250, hd: 84, up: 6 };
+const VIEW = { full: [-620, -385, 1240, 1385], bust: [-430, -370, 860, 990], head: [-300, -350, 600, 740], peek: [-400, -350, 800, 600] };
+const LEDGE = 182;
+
+class AlaapAvatar extends HTMLElement {
+  static get observedAttributes() { return ['pose', 'mood', 'seq', 'talk', 'flip', 'crop', 'prop', 'sign', 'fx', 'sticker', 'still', 'reach']; }
+
+  connectedCallback() {
+    if (!this.svg) this._build();
+    this._read(true);
+    AlaapAvatar._all.add(this);
+    this._io = new IntersectionObserver(e => { this._vis = e[e.length - 1].isIntersecting; });
+    this._io.observe(this); this._vis = true;
+    this.seek(this._stillAt());
+    AlaapAvatar._run();
+  }
+  disconnectedCallback() { AlaapAvatar._all.delete(this); this._io && this._io.disconnect(); }
+  attributeChangedCallback() { if (this.svg) this._read(false); }
+
+  /* ── timeline ── */
+  _read(first) {
+    const now = this._t || 0, old = !first && this._last ? { ...this._last } : null;
+    const seq = this.getAttribute('seq'), list = [];
+    if (seq) for (const part of seq.split(',')) { const [a, b] = part.trim().split(':'); if (POSES[a]) list.push({ name: a, d: +b || 2 }); }
+    if (!list.length) list.push({ name: POSES[this.getAttribute('pose')] ? this.getAttribute('pose') : 'idle', d: 4 });
+    this._list = list; this.duration = list.reduce((s, x) => s + x.d, 0);
+    this._loop = this.duration / max(1, round(this.duration / 4));
+    this._from = old; this._fromT = now;
+    this._crop = VIEW[this.getAttribute('crop')] ? this.getAttribute('crop') : (list[0].name === 'peek' ? 'peek' : 'full');
+    const v = VIEW[this._crop];
+    this.svg.setAttribute('viewBox', v.join(' '));
+    this._host.textContent = `:host{display:inline-block;aspect-ratio:${v[2]}/${v[3]};width:${v[2] / 2}px;line-height:0}svg{display:block;width:100%;height:100%;overflow:visible}`;
+    const r = this.r, bottom = this._crop === 'peek' ? LEDGE : v[1] + v[3];
+    r.clip.setAttribute('height', bottom + 1600);
+    r.root.setAttribute('filter', this.hasAttribute('sticker') ? `url(#${this.id_}stk)` : '');
+    if (!this.hasAttribute('sticker')) r.root.removeAttribute('filter');
+    this._signText(this.getAttribute('sign') || 'Save|this!');
+    if (this._last) this.seek(now);
+  }
+  _stillAt() { return this.hasAttribute('still') ? (+this.getAttribute('still') || 1.32) : 1.32; }
+
+  _pose(name, t) {
+    const P = POSES[name], mood = MOODS[this.getAttribute('mood')], u = (t / this._loop) % 1;
+    let p = { ...BASE, ...MOODS[P.mood], ...P.s, ...(mood || {}) };
+    // idle life under everything: breathing, slow head drift
+    const br = W(u, 1);
+    p.by += 3 * br; p.shL += 4 * br; p.shR += 4 * br; p.roll += 1.1 * W(u, 1, .2); p.yaw += .05 * W(u, 1, .4); p.pitch += .04 * W(u, 2, .1);
+    if (P.m) P.m(p, u);
+    const rc = this.getAttribute('reach'); if (rc) { const [x, y] = rc.split(',').map(Number); p.Rx += x || 0; p.Ry += y || 0; }
+    if (mood && 'er' in mood) { p.er = mood.er; p.el = mood.el; }
+    if (!!P.mirror !== this.hasAttribute('flip')) p = mirrored(p);
+    return p;
+  }
+  _state(t) {
+    const L = this._list, T = this.duration; let x = ((t % T) + T) % T, i = 0;
+    while (i < L.length - 1 && x >= L[i].d) x -= L[i++].d;
+    let p = this._pose(L[i].name, t);
+    const ease = v => v >= 1 ? 1 : 1 - Math.exp(-6.2 * v) * cos(5.4 * v) * (1 - v * v * v);
+    const mix = (a, b, k) => { const o = {}; for (const q in b) o[q] = lerp(a[q], b[q], k); return o; };
+    const D = .7;
+    if (L.length > 1 && x < D) p = mix(this._pose(L[(i + L.length - 1) % L.length].name, t), p, ease(x / D));
+    if (this._from) { const k = (t - this._fromT) / D; if (k >= 0 && k < 1) p = mix(this._from, p, ease(k)); else if (k >= 1 || k < 0) this._from = null; }
+    const u = (t / this._loop) % 1;
+    // blinks, away from the still frame
+    let bk = 0; for (const [c, w] of [[.56, .022], [.93, .02], [.965, .018]]) bk = max(bk, clamp(1.35 - abs(u - c) / w));
+    p.eo *= 1 - bk;
+    if (this.hasAttribute('talk')) {
+      const e = .55 + .45 * W(u, 2, .12), v = clamp(.5 + .34 * W(u, 13) + .3 * W(u, 21, .3) + .18 * W(u, 8, .6)) * e;
+      p.mo = lerp(.06, .74, v); p.mw = lerp(p.mw, 50 + 28 * (.5 + .5 * W(u, 9, .2)), .7); p.mc = lerp(p.mc, .55, .45);
+      p.pitch += .07 * W(u, 6); p.roll += 1.1 * W(u, 3, .3); p.br += 6 * beat(u, 3); p.bl += 6 * beat(u, 3);
+    }
+    p._pose = L[i].name; p._age = x; p._u = u;
+    return p;
+  }
+  seek(t) { this._t = t; const p = this._state(t); this._draw(p, t); this._last = p; }
+  _tick(dt) { if (this._vis && !this.hasAttribute('still')) this.seek((this._t || 0) + dt); }
+
+  /* ── build the SVG once ── */
+  _build() {
+    const id = this.id_ = 'av' + (++uid) + '_', r = this.r = {};
+    const root = this.attachShadow({ mode: 'open' });
+    this._host = document.createElement('style'); root.append(this._host);
+    const el = (tag, at = {}, par, name) => {
+      const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]);
+      par && par.append(e); if (name) r[name] = e; return e;
+    };
+    const svg = this.svg = el('svg', { xmlns: NS, role: 'img', 'aria-label': 'Alaap, animated avatar' }, root);
+    const P = (par, d, fill, at = {}, name) => el('path', { d, fill, ...at }, par, name);
+    const S = (par, d, stroke, w, at = {}, name) => el('path', { d, fill: 'none', stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...at }, par, name);
+    const G = (par, name, at = {}) => el('g', at, par, name);
+    const defs = el('defs', {}, svg);
+    const grad = (gid, stops, at) => { const g = el('linearGradient', { id: id + gid, ...at }, defs, gid); stops.forEach(s => el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] ?? 1 }, g)); return g; };
+    const US = { gradientUnits: 'userSpaceOnUse' };
+    grad('face', [[0, C.lite], [.45, C.skin], [1, '#E9B08A']], { ...US, x1: -170, y1: -160, x2: 190, y2: 160 });
+    grad('ns', [[0, C.shade, 0], [.6, C.shade, .75], [1, C.shade, .8]], { ...US, x1: 0, y1: -44, x2: 0, y2: 80 });
+    grad('nl', [[0, '#FFE9D6', 0], [.7, '#FFE9D6', .7], [1, '#FFE9D6', 0]], { ...US, x1: 0, y1: -44, x2: 0, y2: 66 });
+    grad('hairg', [[0, '#2B2832'], [.5, C.hair], [1, '#0E0D11']], { ...US, x1: -60, y1: -370, x2: 60, y2: 20 });
+    grad('bodyg', [[0, C.knit], [.45, C.knit], [1, '#1B1A20']], { ...US, x1: 0, y1: 380, x2: 0, y2: 1000 });
+    grad('beardg', [[0, C.beard, .3], [.3, C.beard, .2], [.6, C.beard, .24], [1, C.beard, .42]], { ...US, x1: 0, y1: 0, x2: 0, y2: 268 });
+    for (const s of 'LR') grad('arm' + s, [[0, C.knit], [.3, C.knit], [.62, C.knitLine], [1, C.knitLine]], { ...US, x1: 0, y1: 0, x2: 0, y2: 1 });
+    const blur = el('filter', { id: id + 'b', x: '-60%', y: '-60%', width: '220%', height: '220%' }, defs); el('feGaussianBlur', { stdDeviation: 13 }, blur);
+    const stk = el('filter', { id: id + 'stk', x: '-12%', y: '-12%', width: '124%', height: '124%' }, defs);
+    el('feMorphology', { in: 'SourceAlpha', operator: 'dilate', radius: 9, result: 'd' }, stk); el('feGaussianBlur', { in: 'd', stdDeviation: 1.2, result: 'e' }, stk);
+    el('feComponentTransfer', { in: 'e', result: 'f' }, stk).append(el('feFuncA', { type: 'linear', slope: 4, intercept: -1.2 }));
+    el('feFlood', { 'flood-color': '#FFFDF6', result: 'c' }, stk); el('feComposite', { in: 'c', in2: 'f', operator: 'in', result: 'o' }, stk);
+    const mg = el('feMerge', {}, stk); el('feMergeNode', { in: 'o' }, mg); el('feMergeNode', { in: 'SourceGraphic' }, mg);
+    const cp = (nme) => { const c = el('clipPath', { id: id + nme }, defs); return el('path', {}, c, 'cp_' + nme); };
+    const b3 = el('filter', { id: id + 'b3', x: '-10%', y: '-10%', width: '120%', height: '120%' }, defs); el('feGaussianBlur', { stdDeviation: 5 }, b3);
+    cp('facec'); cp('mouthc'); cp('eyeL'); cp('eyeR');
+    const bc = el('clipPath', { id: id + 'body' }, defs); el('rect', { x: -2000, y: -1600, width: 4000, height: 2600 }, bc, 'clip');
+
+    G(svg, 'root');
+    const clip = G(r.root, 'clipG', { 'clip-path': `url(#${id}body)` });
+    const body = G(clip, 'body');
+
+    /* torso */
+    P(body, '', `url(#${id}bodyg)`, {}, 'torso');
+    S(body, '', C.knitLow, 5, { opacity: .8 }, 'fold');
+    S(body, '', C.knitHi, 4, { opacity: .5 }, 'seam');
+    /* neck + collar */
+    P(body, 'M-133,130 L133,130 L128,330 L-128,330Z', C.shade);
+    P(body, 'M-120,190 C-80,300 80,300 120,190 L126,300 C70,345 -70,345 -126,300Z', C.deep, { opacity: .55 }, 'neckSh');
+    const col = G(body, 'collar', { transform: 'scale(.94,1)' });
+    P(col, 'M-140,196 C-118,262 -62,302 0,303 C62,302 118,262 140,196 C150,240 152,300 160,352 C96,414 -96,414 -160,352 C-152,300 -150,240 -140,196Z', C.knit);
+    P(col, 'M-160,352 C-96,414 96,414 160,352 C163,366 166,374 170,384 C96,448 -96,448 -170,384 C-166,374 -163,366 -160,352Z', C.knitLow);
+    let ribs = ''; for (let i = -9; i <= 9; i++) { const x = i * 15.2, k = 1 - (i / 10) ** 2; ribs += `M${n(x * .98)},${n(222 + 84 * k)}L${n(x * 1.1)},${n(334 + 52 * k)}`; }
+    S(col, ribs, C.knitHi, 3, { opacity: .42 });
+    S(col, 'M-139,200 C-118,264 -62,304 0,305 C62,304 118,264 139,200', C.knitHi, 5, { opacity: .85 });
+
+    /* ── head ── */
+    const head = G(body, 'head');
+    const ears = [['earL', -1], ['earR', 1]];
+    for (const [k, s] of ears) {
+      const g = G(head, k), sc = G(g, null, { transform: `scale(${s},1)` });
+      P(sc, 'M166,-30 C190,-50 220,-38 219,0 C218,34 212,72 192,92 C180,103 168,96 164,84Z', C.skin, { stroke: C.deep, 'stroke-width': 4 });
+      S(sc, 'M182,-14 C202,-20 206,4 200,30 C196,48 188,54 184,66', C.deep, 6, { opacity: .7 });
+      P(sc, 'M172,14 C186,8 190,24 182,40 C178,50 170,48 168,40Z', C.deep, { opacity: .45 });
+    }
+    P(head, '', `url(#${id}face)`, {}, 'skull');
+    const fc = G(head, 'fc', { 'clip-path': `url(#${id}facec)` });
+    P(fc, 'M96,-240 C150,-120 150,60 60,280 L240,280 L240,-240Z', C.shade, { opacity: .3 }, 'side');
+    P(fc, 'M-190,-60 C-176,-150 -140,-184 -96,-190 C-40,-182 0,-168 58,-164 C104,-140 140,-112 156,-40 L200,-40 L200,-260 L-200,-260Z', C.shade, { opacity: .5 }, 'hairSh');
+    /* beard */
+    P(fc, '', `url(#${id}beardg)`, { filter: `url(#${id}b3)` }, 'beard');
+    P(fc, '', C.beard, { opacity: .24, filter: `url(#${id}b3)` }, 'tache');
+    let st = '', seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 1700; i++) { const x = -178 + 356 * rnd(), y = 20 + 276 * rnd(), l = 3 + 2.5 * rnd(), a = x / 300; st += `M${n(x)},${n(y)}l${n(l * a)},${n(l)}`; }
+    const bcp = el('clipPath', { id: id + 'bd' }, defs); el('path', {}, bcp, 'cp_bd');
+    const stg = G(fc, 'stub', { 'clip-path': `url(#${id}bd)` }); S(stg, st, '#1D1210', 1.15, { opacity: .26 });
+    S(fc, '', C.beard, 18, { opacity: .26, filter: `url(#${id}b3)` }, 'jawEdge');
+
+    const face = G(head, 'faceG');
+    /* cheeks + nose */
+    for (const s of [-1, 1]) el('ellipse', { cx: s * 112, cy: 58, rx: 40, ry: 24, fill: C.blush, 'fill-opacity': .38, filter: `url(#${id}b)` }, face, s < 0 ? 'chL' : 'chR');
+    const nose = G(face, 'nose');
+    P(nose, 'M18,-40 C22,0 26,24 48,52 C58,72 40,88 14,88 C34,70 16,24 10,-36Z', `url(#${id}ns)`, {});
+    P(nose, 'M-14,-34 C-10,0 -16,28 -22,52 C-8,66 12,64 16,48 C10,20 4,-8 4,-36Z', `url(#${id}nl)`, {});
+    S(nose, 'M-46,46 C-58,62 -52,80 -34,80 C-22,78 -12,90 1,90 C14,90 24,78 36,80 C54,80 60,62 48,46', C.line, 5, { opacity: .78 });
+    P(nose, 'M-34,78 C-28,68 -14,70 -10,82 C-18,80 -26,84 -34,78Z M36,78 C30,68 16,70 12,82 C20,80 28,84 36,78Z', C.line, { opacity: .85 });
+    el('ellipse', { cx: -5, cy: 57, rx: 13, ry: 8, fill: '#FFF', opacity: .5, transform: 'rotate(-12 -5 57)' }, nose);
+    S(face, '', C.deep, 5, { opacity: .55 }, 'smL'); S(face, '', C.deep, 5, { opacity: .55 }, 'smR');
+
+    /* mouth */
+    const mo = G(face, 'mouth');
+    P(mo, '', C.lipLow, {}, 'lipLow'); S(mo, '', '#FFF', 5, { opacity: .28 }, 'lipShine'); P(mo, '', C.lipTop, {}, 'lipTop');
+    P(mo, '', C.mouth, {}, 'cav');
+    const mc = G(mo, 'mcg', { 'clip-path': `url(#${id}mouthc)` });
+    el('ellipse', { cx: 0, cy: 0, rx: 44, ry: 26, fill: C.tongue }, mc, 'tongue'); P(mc, '', C.teeth, {}, 'teeth'); S(mc, '', '#C9BDB6', 2, { opacity: .75 }, 'gaps');
+    S(mo, '', '#4A211B', 5.5, {}, 'mline'); S(mo, '', '#4A211B', 5, { opacity: .8 }, 'mcor');
+
+    /* eyes + brows */
+    for (const k of 'LR') {
+      const g = G(face, 'eye' + k);
+      P(g, 'M-54,6 C-44,-40 40,-44 54,2 C36,34 -36,36 -54,6Z', C.shade, { opacity: .5 }, 'sock' + k);
+      P(g, '', '#FFFDFA', {}, 'wh' + k);
+      const c = G(g, null, { 'clip-path': `url(#${id}eye${k})` }), ir = G(c, 'ir' + k);
+      el('circle', { r: 20.5, fill: C.iris }, ir); el('circle', { r: 20.5, fill: 'none', stroke: C.pupil, 'stroke-width': 4 }, ir); el('circle', { r: 10.5, fill: C.pupil }, ir);
+      S(ir, 'M-10,9 C-4,15 5,15 11,8', '#8C5A3A', 5, { opacity: .8 });
+      el('circle', { cx: -7, cy: -8, r: 6.4, fill: '#FFF' }, ir); el('circle', { cx: 8, cy: 6, r: 2.8, fill: '#FFF', opacity: .85 }, ir);
+      S(c, '', '#9C6B58', 13, { opacity: .35 }, 'lsh' + k);
+      S(g, '', C.deep, 4, { opacity: .75 }, 'cr' + k);
+      S(g, '', C.deep, 3.5, { opacity: .7 }, 'low' + k);
+      S(g, '', '#1C100D', 6.5, {}, 'lid' + k);
+      P(face, '', '#1D171A', {}, 'br' + k); S(face, '', '#4A4046', 3, { opacity: .65 }, 'bh' + k);
+    }
+
+    /* hair, traced from the portrait */
+    const hair = G(head, 'hair');
+    P(hair, 'M-170,34 C-180,16 -186,0 -190,-24 C-206,-34 -210,-66 -213,-96 C-222,-120 -227,-146 -223,-172 C-228,-206 -208,-236 -186,-256 C-172,-278 -152,-288 -138,-300 C-130,-330 -104,-354 -66,-362 C-30,-372 6,-362 40,-352 C62,-346 84,-350 104,-338 C132,-330 160,-312 172,-290 C196,-272 214,-250 217,-222 C232,-196 239,-166 234,-134 C236,-98 226,-62 216,-30 C204,-24 196,-8 190,4 C186,18 182,28 176,36 C178,4 176,-36 168,-70 C164,-104 152,-132 130,-150 C112,-168 92,-184 64,-190 C40,-188 12,-186 -10,-192 C-42,-200 -72,-214 -102,-214 C-126,-204 -146,-168 -154,-136 C-166,-104 -172,-60 -170,34Z', `url(#${id}hairg)`);
+    // big light shapes give the quiff its volume
+    P(hair, 'M-128,-300 C-118,-336 -80,-356 -44,-350 C-80,-338 -104,-300 -104,-240 C-112,-256 -132,-276 -128,-300Z', C.hairHi, { opacity: .5 });
+    P(hair, 'M-70,-226 C-84,-278 -52,-330 8,-338 C-30,-312 -46,-268 -36,-214 C-48,-216 -60,-220 -70,-226Z', C.hairHi, { opacity: .62 });
+    P(hair, 'M-12,-206 C-22,-258 18,-306 84,-314 C38,-290 14,-254 22,-202 C10,-202 0,-203 -12,-206Z', C.hairHi, { opacity: .5 });
+    P(hair, 'M52,-204 C54,-246 100,-276 156,-268 C116,-258 90,-236 92,-196 C80,-202 66,-204 52,-204Z', C.hairHi, { opacity: .38 });
+    S(hair, 'M-92,-226 C-100,-280 -72,-330 -20,-346 M-24,-208 C-34,-262 0,-314 58,-326 M34,-204 C28,-250 66,-290 128,-294 M106,-186 C112,-222 146,-240 182,-236 M136,-158 C150,-184 176,-196 204,-190 M158,-112 C174,-132 196,-140 218,-136', '#6A6678', 3, { opacity: .55 });
+    S(hair, 'M-146,-172 C-160,-206 -156,-240 -140,-262 M-170,-120 C-186,-150 -190,-186 -178,-214 M-184,-66 C-198,-92 -204,-118 -202,-146', '#6A6678', 3, { opacity: .5 });
+    S(hair, 'M-134,-298 C-140,-270 -128,-244 -108,-226 M174,-288 C150,-292 126,-284 110,-272', '#08070A', 4, { opacity: .7 });
+
+    /* ── arms, props, hands ── */
+    const arms = G(body, 'arms');
+    for (const s of 'LR') {
+      const a = G(arms, 'arm' + s + 'g');
+      P(a, '', 'none', { stroke: `url(#${id}arm${s})`, 'stroke-width': 9 }, 'uo' + s);
+      P(a, '', 'none', { stroke: C.knitLine, 'stroke-width': 9 }, 'fo' + s);
+      P(a, '', C.knit, {}, 'uf' + s); P(a, '', C.knit, {}, 'ff' + s);
+      S(a, '', C.knitHi, 5, { opacity: .7 }, 'rim' + s); S(a, '', C.knitLow, 5, { opacity: .9 }, 'crs' + s);
+    }
+    G(body, 'props');
+    const hs = G(body, 'hands');
+    for (const s of 'LR') {
+      const g = G(hs, 'hand' + s);
+      const h = G(g, 'hg' + s);
+      G(h, s + 'behind');
+      P(h, PALM, 'none', { stroke: C.line, 'stroke-width': 9, 'stroke-linejoin': 'round' });
+      const lay = (nm) => { for (const f of [4, 3, 2, 1]) { P(h, '', C.line, { stroke: C.line, 'stroke-width': 9, 'stroke-linejoin': 'round' }, `${s}${nm}o${f}`); P(h, '', C.skin, {}, `${s}${nm}f${f}`); el('ellipse', { rx: 0, ry: 0, fill: '#FFE3D2', stroke: C.deep, 'stroke-width': 1.6 }, h, `${s}${nm}n${f}`); } };
+      const thumb = (nm) => { P(h, '', C.line, { stroke: C.line, 'stroke-width': 9, 'stroke-linejoin': 'round' }, `${s}${nm}o0`); P(h, '', C.skin, {}, `${s}${nm}f0`); el('ellipse', { rx: 0, ry: 0, fill: '#FFE3D2', stroke: C.deep, 'stroke-width': 1.6 }, h, `${s}${nm}n0`); };
+      lay('u'); thumb('u');
+      P(h, PALM, C.skin);
+      P(h, 'M40,-16 C56,-48 58,-88 46,-108 C48,-70 36,-34 6,6 L30,12Z', C.shade, { opacity: .55 });
+      S(h, 'M-46,-78 C-20,-82 8,-74 28,-60 M-22,-20 C-20,-46 -34,-64 -50,-66 M-34,-94 C-8,-100 26,-96 44,-84', C.deep, 3.5, { opacity: .6 }, s + 'crease');
+      S(h, 'M-38,-98 c5,6 9,6 14,0 M-12,-106 c5,6 9,6 14,0 M14,-103 c5,6 9,6 14,0 M36,-91 c4,5 8,5 12,0', C.deep, 3.5, { opacity: .55 }, s + 'knuck');
+      G(h, s + 'held');
+      lay('t'); thumb('t');
+      P(g, '', C.knit, { stroke: C.knitLine, 'stroke-width': 7, 'stroke-linejoin': 'round' }, 'cuff' + s);
+      S(g, '', C.knitHi, 3.4, { opacity: .6 }, 'crib' + s);
+    }
+    G(body, 'front');
+    G(r.root, 'fx', { transform: 'translate(0,58)' }); G(r.root, 'ledge');
+    let L = '';
+    this._props(P, S, G, el); this._fxs(P, S, G, el);
+    // fingertips resting on a card edge
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) {
+      const x = s * (236 + i * 32), h = [38, 46, 44, 34][i];
+      const g = G(r.ledge, null, { transform: `translate(${x},${LEDGE}) rotate(${s * (i - 1.5) * -3})` });
+      P(g, cap(0, -10, 16, 0, h, 14.5), C.skin, { stroke: C.line, 'stroke-width': 4.5 });
+      el('ellipse', { cx: 0, cy: h + 2, rx: 8.5, ry: 8, fill: '#FFE3D2', stroke: C.deep, 'stroke-width': 1.6 }, g);
+    }
+  }
+
+  _props(P, S, G, el) {
+    const r = this.r;
+    /* sign sits between the arms and the hands */
+    const sg = G(r.front, 'p_sign');
+    el('rect', { x: -330, y: 520, width: 660, height: 330, rx: 26, fill: C.egg, stroke: C.brown, 'stroke-width': 9 }, sg);
+    el('rect', { x: -308, y: 542, width: 616, height: 286, rx: 14, fill: 'none', stroke: C.peach, 'stroke-width': 5, 'stroke-dasharray': '2 14', 'stroke-linecap': 'round' }, sg);
+    G(sg, 'signT');
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const y = 636 + i * 33, L = [44, 54, 52, 40][i];
+      P(sg, cap(s * 340, y, 17.5, s * (340 - L), y + 3, 15.5), C.skin, { stroke: C.line, 'stroke-width': 5 });
+      el('ellipse', { cx: s * (338 - L), cy: y + 3, rx: 9, ry: 8.5, fill: '#FFE3D2', stroke: C.deep, 'stroke-width': 1.6 }, sg); }
+    /* laptop goes in front of everything */
+    const lp = G(r.front, 'p_laptop');
+    P(lp, 'M-292,690 Q-292,664 -266,664 L266,664 Q292,664 292,690 L312,972 L-312,972Z', '#E9E1D2', { stroke: C.brown, 'stroke-width': 8, 'stroke-linejoin': 'round' });
+    P(lp, 'M120,668 L266,668 Q288,668 288,690 L307,968 L210,968Z', '#CDBFAB', { opacity: .6 });
+    S(lp, 'M-36,790 L-72,822 L-36,854 M36,790 L72,822 L36,854 M14,776 L-14,868', C.peach, 15);
+    P(lp, 'M-372,966 L372,966 Q372,1004 340,1004 L-340,1004 Q-372,1004 -372,966Z', '#CDBFAB', { stroke: C.brown, 'stroke-width': 8, 'stroke-linejoin': 'round' });
+    /* things held in the hand */
+    for (const s of 'LR') {
+      const h = r[s + 'held'], hb = r[s + 'behind'];
+      const m = G(hb, s + 'mug');
+      S(m, 'M66,-104 C116,-108 116,-28 64,-34', C.brown, 26); S(m, 'M66,-104 C116,-108 116,-28 64,-34', C.egg, 12);
+      P(m, 'M-66,-136 L66,-136 L58,-12 Q56,4 38,4 L-38,4 Q-56,4 -58,-12Z', C.egg, { stroke: C.brown, 'stroke-width': 8, 'stroke-linejoin': 'round' });
+      el('ellipse', { cx: 0, cy: -136, rx: 66, ry: 15, fill: '#6B3F2A', stroke: C.brown, 'stroke-width': 8 }, m);
+      S(m, 'M-22,-168 C-34,-188 -10,-200 -22,-222 M20,-168 C8,-188 32,-200 20,-222', C.sand, 7, { opacity: .9 }, s + 'steam');
+      const f = G(hb, s + 'phone');
+      el('rect', { x: -66, y: -296, width: 132, height: 250, rx: 24, fill: '#3B3746', stroke: '#120906', 'stroke-width': 7 }, f);
+      el('rect', { x: 8, y: -282, width: 44, height: 44, rx: 14, fill: '#26232E' }, f); el('circle', { cx: 22, cy: -268, r: 7, fill: '#8C87A0' }, f); el('circle', { cx: 38, cy: -252, r: 7, fill: '#8C87A0' }, f);
+      const k = G(h, s + 'marker', { transform: 'translate(-34,-118) rotate(-14)' });
+      el('rect', { x: -13, y: -96, width: 26, height: 150, rx: 9, fill: C.peach, stroke: C.brown, 'stroke-width': 7 }, k);
+      P(k, 'M-9,-98 L9,-98 L4,-124 L-4,-124Z', C.brown, { stroke: C.brown, 'stroke-width': 5, 'stroke-linejoin': 'round' });
+    }
+  }
+  _signText(str) {
+    const g = this.r.signT; if (!g || g._s === str) return; g._s = str; g.textContent = '';
+    const lines = str.split('|').map(x => x.trim()), long = max(...lines.map(x => x.length), 1);
+    const fs = min(118, 960 / long, 250 / lines.length), y0 = 685 - (lines.length - 1) * fs * .52 + fs * .35;
+    lines.forEach((l, i) => { const t = document.createElementNS(NS, 'text'); for (const [k, v] of Object.entries({ x: 0, y: y0 + i * fs * 1.04, 'text-anchor': 'middle', 'font-family': "Inter, 'Helvetica Neue', Arial, sans-serif", 'font-weight': 900, 'font-size': fs, 'letter-spacing': '-.02em', fill: i % 2 ? C.peach : C.brown })) t.setAttribute(k, v); t.textContent = l; g.append(t); });
+  }
+  _fxs(P, S, G, el) {
+    const f = this.r.fx, r = this.r;
+    const q = G(f, 'f_question');
+    [[0, 0, 1], [92, -72, .62], [-66, -84, .5]].forEach(([x, y, s], i) => { const g = G(q, 'q' + i); g._b = [x, y, s];
+      S(g, 'M-34,-46 C-34,-92 38,-92 38,-44 C38,-8 0,-10 0,26', C.brown, 34); S(g, 'M-34,-46 C-34,-92 38,-92 38,-44 C38,-8 0,-10 0,26', C.peach, 19); el('circle', { cx: 0, cy: 62, r: 15, fill: C.peach, stroke: C.brown, 'stroke-width': 8 }, g); });
+    const b = G(f, 'f_idea'), rays = []; for (let i = 0; i < 7; i++) { const a = (-180 + i * 30) * RAD; rays.push(`M${n(92 * cos(a))},${n(-20 + 92 * sin(a))}L${n(124 * cos(a))},${n(-20 + 124 * sin(a))}`); }
+    S(b, rays.join(''), C.gold, 13, {}, 'rays');
+    P(b, 'M-30,50 C-30,24 -64,12 -64,-26 C-64,-64 -34,-90 0,-90 C34,-90 64,-64 64,-26 C64,12 30,24 30,50Z', '#FFD873', { stroke: C.brown, 'stroke-width': 8, 'stroke-linejoin': 'round' });
+    S(b, 'M-18,-8 L-6,6 L6,-8 L18,6 M0,8 L0,46', C.brown, 6); P(b, 'M-28,52 L28,52 L22,86 L-22,86Z', C.sand, { stroke: C.brown, 'stroke-width': 8, 'stroke-linejoin': 'round' }); S(b, 'M-24,68 L24,68', C.brown, 6);
+    P(b, 'M-42,-32 C-40,-54 -28,-66 -12,-70', 'none', { stroke: '#FFF', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: .85 });
+    const sp = G(f, 'f_spark'); [[-300, -300, 1, C.peach], [310, -320, 1.15, C.gold], [-210, -400, .6, C.gold], [220, -410, .7, C.peach], [-420, -190, .55, C.gold], [440, -200, .6, C.peach], [20, -440, .8, C.gold]].forEach(([x, y, s, c], i) => { const g = G(sp, 'sp' + i); g._b = [x, y, s]; P(g, 'M0,-46 C6,-12 12,-6 46,0 C12,6 6,12 0,46 C-6,12 -12,6 -46,0 C-12,-6 -6,-12 0,-46Z', c, { stroke: C.brown, 'stroke-width': 7, 'stroke-linejoin': 'round' }); });
+    const al = G(f, 'f_alert'); P(al, 'M0,-84 Q14,-84 22,-70 L92,52 Q104,78 74,80 L-74,80 Q-104,78 -92,52 L-22,-70 Q-14,-84 0,-84Z', C.gold, { stroke: C.brown, 'stroke-width': 10, 'stroke-linejoin': 'round' }); S(al, 'M0,-36 L0,22', C.brown, 18); el('circle', { cx: 0, cy: 54, r: 10, fill: C.brown }, al);
+    const sw = G(f, 'f_sweat'); [[0, 0, 1], [48, 44, .65]].forEach(([x, y, s], i) => { const g = G(sw, 'sw' + i); g._b = [x, y, s]; P(g, 'M0,-44 C20,-14 30,2 30,18 C30,38 16,48 0,48 C-16,48 -30,38 -30,18 C-30,2 -20,-14 0,-44Z', '#8CCBE8', { stroke: C.brown, 'stroke-width': 7, 'stroke-linejoin': 'round' }); S(g, 'M-14,18 C-14,28 -8,34 0,35', '#FFF', 6); });
+    const lv = G(f, 'f_love'); [[0, 0, 1], [84, -84, .6], [-60, -100, .5]].forEach(([x, y, s], i) => { const g = G(lv, 'lv' + i); g._b = [x, y, s]; P(g, 'M0,44 C-70,-2 -62,-50 -30,-52 C-12,-53 -3,-40 0,-30 C3,-40 12,-53 30,-52 C62,-50 70,-2 0,44Z', C.peach, { stroke: C.brown, 'stroke-width': 8, 'stroke-linejoin': 'round' }); });
+  }
+
+  /* ── one frame ── */
+  _draw(p, t) {
+    const r = this.r, u = p._u, set = (k, v) => { const e = r[k]; if (e._d !== v) { e._d = v; e.setAttribute('d', v); } }, tf = (k, v) => r[k].setAttribute('transform', v);
+    const show = (k, on) => { r[k].style.display = on ? '' : 'none'; };
+    const pose = POSES[p._pose], prop = this.getAttribute('prop') || pose.prop || 'none', fx = this.getAttribute('fx') || pose.fx || 'none';
+
+    tf('body', `translate(0,${n(p.by)}) rotate(${n(p.lean)} 0 1000)`);
+    /* torso */
+    const a = p.shL, b = p.shR, br = 1.2 * W(u, 1);
+    set('torso', `M-128,340 C-168,384 -226,${n(388 - a)} -268,${n(404 - a)} C-312,${n(420 - a)} -330,${n(456 - a)} -326,${n(520 - a)} C-300,640 ${n(-272 - br * 3)},740 -262,840 L-262,1060 L262,1060 L262,840 C${n(272 + br * 3)},740 300,640 326,${n(520 - b)} C330,${n(456 - b)} 312,${n(420 - b)} 268,${n(404 - b)} C226,${n(388 - b)} 168,384 128,340Z`);
+    set('fold', 'M-150,470 C-120,500 -86,512 -50,514 M150,470 C120,500 86,512 50,514 M-214,820 C-180,850 -150,858 -118,858 M214,860 C184,884 150,890 122,888');
+    set('seam', 'M-200,420 C-160,426 -146,432 -130,444 M200,420 C160,426 146,432 130,444');
+
+    /* head: yaw and pitch slide each layer by its depth, which reads as a real turn */
+    const y = p.yaw, q = p.pitch, ay = abs(y);
+    tf('head', `translate(${n(p.hx + y * 10)},${n(p.hy + 18 + q * 10)}) rotate(${n(p.roll)} 0 215) translate(0,${KN.hd - 18}) scale(${KN.sx},${KN.sy})`);
+    tf('faceG', `translate(${n(y * 30)},${n(q * 22)}) scale(${n(1 - ay * .06)},${n(1 - abs(q) * .03)})`);
+    tf('nose', `translate(${n(y * 15)},${n(q * 9)})`);
+    tf('hair', `translate(${n(y * 5)},${n(-q * 5)})`);
+    tf('earL', `translate(${n(-y * 16 + (y < 0 ? -y * 14 : 0))},${n(-q * 16)})`); tf('earR', `translate(${n(-y * 16 - (y > 0 ? y * 14 : 0))},${n(-q * 16)})`);
+    tf('side', `translate(${n(y * -46)},0)`); tf('hairSh', `translate(${n(y * 7)},${n(-q * 5)})`);
+    tf('neckSh', `translate(${n(y * 10)},${n(q * 8)})`);
+    const o = clamp(p.mo, 0, 1.1), jw = o * 24, cx = y * 14, cy = KN.ch + jw + q * 8;
+    const { wc, wj, wl: wq, wk } = KN, yj = cy - 136, yl = cy - 44;
+    const J = `C${wc + 1},52 ${n(wj + 14)},${n(yj - 40)} ${n(wj + cx * .4)},${n(yj)} C${n(wj - 13 + cx * .8)},${n(yj + 46)} ${n(wq + cx)},${n(yl)} ${n(wk + cx)},${n(cy - 14)} C${n(wk * .5 + cx)},${n(cy + 4)} ${n(-wk * .5 + cx)},${n(cy + 4)} ${n(-wk + cx)},${n(cy - 14)} C${n(-wq + cx)},${n(yl)} ${n(-wj + 13 + cx * .8)},${n(yj + 46)} ${n(-wj + cx * .4)},${n(yj)} C${n(-wj - 14)},${n(yj - 40)} ${-wc - 1},52 ${-wc},-10`;
+    const F = `M-178,-10 C-178,-130 -150,-240 0,-244 C150,-240 178,-130 180,-10 ${J}Z`;
+    set('skull', F); set('cp_facec', F); set('jawEdge', `M180,40 ${J}`);
+    /* beard hugs the mouth and follows the jaw */
+    const fx0 = y * 26, fy = q * 20, mw = p.mw, mh = jw;
+    const X = v => n(v + fx0), Y = v => n(v + fy);
+    const B = `M-190,20 C-176,60 -170,96 ${X(-150)},${Y(122)} C${X(-134)},${Y(142)} ${X(-116)},${Y(136)} ${X(-98)},${Y(116)} C${X(-80)},${Y(98)} ${X(-52)},${Y(92)} ${X(-34)},${Y(94)} C${X(-20)},${Y(96)} ${X(-10)},${Y(103)} ${X(0)},${Y(103)} C${X(10)},${Y(103)} ${X(20)},${Y(96)} ${X(34)},${Y(94)} C${X(52)},${Y(92)} ${X(80)},${Y(98)} ${X(98)},${Y(116)} C${X(116)},${Y(136)} ${X(134)},${Y(142)} ${X(150)},${Y(122)} C170,96 176,60 190,20 L210,330 L-210,330Z`;
+    set('beard', B); set('cp_bd', B);
+
+    set('tache', `M${X(-92)},${Y(122)} C${X(-84)},${Y(100)} ${X(-50)},${Y(90)} ${X(-30)},${Y(92)} C${X(-14)},${Y(94)} ${X(-8)},${Y(104)} ${X(0)},${Y(104)} C${X(8)},${Y(104)} ${X(14)},${Y(94)} ${X(30)},${Y(92)} C${X(50)},${Y(90)} ${X(84)},${Y(100)} ${X(92)},${Y(122)} C${X(104)},${Y(150)} ${X(100)},${Y(180)} ${X(92)},${Y(196)} C${X(94)},${Y(160)} ${X(84)},${Y(124)} ${X(50)},${Y(116)} L${X(-50)},${Y(116)} C${X(-84)},${Y(124)} ${X(-94)},${Y(160)} ${X(-92)},${Y(196)} C${X(-100)},${Y(180)} ${X(-104)},${Y(150)} ${X(-92)},${Y(122)}Z M${X(-34)},${Y(188 + jw)} C${X(-14)},${Y(180 + jw)} ${X(14)},${Y(180 + jw)} ${X(34)},${Y(188 + jw)} C${X(26)},${Y(206 + jw)} ${X(-26)},${Y(206 + jw)} ${X(-34)},${Y(188 + jw)}Z`);
+    /* mouth */
+    const c = p.mc, sk = p.ms, y0 = 132 - KN.up, lyL = y0 - c * 12 + sk * 7, lyR = y0 - c * 12 - sk * 13, wl = mw - max(0, sk) * 8, wr = mw + max(0, sk) * 5;
+    const up = y0 + c * 9 - o * 9 - o * clamp((74 - mw) / 26) * 12, lo = up + 2 + o * 72, bow = up - 17 + min(o, .4) * 6 + max(0, -c) * 6 + o * clamp((74 - mw) / 26) * 5, nr = o * clamp((74 - mw) / 26);
+    const uk = .55 + nr * .4, upper = `C${n(-wl * uk)},${n(up + c * 5)} ${n(wr * uk)},${n(up + c * 5)} ${n(wr)},${n(lyR)}`, k = .62 + .1 * o + nr * .42;
+    const cav = `M${n(-wl)},${n(lyL)} ${upper} C${n(wr * k)},${n(lo + c * 4 + o * 7)} ${n(-wl * k)},${n(lo + c * 4 + o * 7)} ${n(-wl)},${n(lyL)}Z`;
+    set('cav', o > .03 ? cav : ''); set('cp_mouthc', cav);
+    set('lipTop', `M${n(-wl)},${n(lyL)} C${n(-wl * (.62 + .34 * clamp(-c + nr)))},${n(lerp(lyL, bow, .78))} -26,${n(bow - 3)} -13,${n(bow - 4)} C-6,${n(bow - 3)} -4,${n(bow + 2)} 0,${n(bow + 2)} C4,${n(bow + 2)} 6,${n(bow - 3)} 13,${n(bow - 4)} C26,${n(bow - 3)} ${n(wr * (.62 + .34 * clamp(-c + nr)))},${n(lerp(lyR, bow, .78))} ${n(wr)},${n(lyR)} C${n(wr * .55)},${n(up + c * 5 + 2)} ${n(-wl * .55)},${n(up + c * 5 + 2)} ${n(-wl)},${n(lyL)}Z`);
+    const lt = 24 - o * 4, lb = lo + c * 4 + o * 5;
+    set('lipLow', `M${n(-wl * .86)},${n(lerp(lyL, lo, .3))} C${n(-wl * .5)},${n(lb - 4)} ${n(wr * .5)},${n(lb - 4)} ${n(wr * .86)},${n(lerp(lyR, lo, .3))} C${n(wr * .56)},${n(lb + lt)} ${n(-wl * .56)},${n(lb + lt)} ${n(-wl * .86)},${n(lerp(lyL, lo, .3))}Z`);
+    set('lipShine', `M${n(-wl * .26)},${n(lb + lt * .3)} C-8,${n(lb + lt * .38)} 8,${n(lb + lt * .38)} ${n(wr * .22)},${n(lb + lt * .3)}`);
+    const th = min(30, 14 + o * 26) * clamp(o * 12);
+    set('teeth', `M${n(-wl)},${n(lyL - 4)} ${upper} L${n(wr * .92)},${n(lyR + th * .5)} C${n(wr * .5)},${n(up + th + c * 7)} ${n(-wl * .5)},${n(up + th + c * 7)} ${n(-wl * .92)},${n(lyL + th * .5)}Z`);
+    let gp = ''; if (o > .05) for (const g of [-40, -20, 0, 20, 40]) gp += `M${n(g * mw / 74)},${n(up - 2)}l0,${n(th * (1 - abs(g) / 90) + 3)}`; set('gaps', gp);
+    r.tongue.setAttribute('cy', n(lo + 10)); r.tongue.setAttribute('opacity', o > .42 ? 1 : 0);
+    set('mline', o > .03 ? `M${n(-wl)},${n(lyL)} ${upper}` : `M${n(-wl)},${n(lyL)} C${n(-wl * .5)},${n(up + c * 5 + 1)} ${n(wr * .5)},${n(up + c * 5 + 1)} ${n(wr)},${n(lyR)}`);
+    set('mcor', `M${n(-wl - 5)},${n(lyL - 6 * c)} q-3,${n(5 * c)} 5,${n(8)} M${n(wr + 5)},${n(lyR - 6 * c)} q3,${n(5 * c)} -5,${n(8)}`);
+    const sm = clamp(c * .7 + o * .4);
+    set('smL', `M-58,64 C-82,76 ${n(-98 - sm * 6)},92 ${n(-104 - sm * 8)},${n(118 - sm * 6)}`); set('smR', `M60,64 C84,76 ${n(98 + sm * 6)},92 ${n(104 + sm * 8)},${n(118 - sm * 6)}`);
+    r.smL.setAttribute('opacity', n(.08 + .26 * sm)); r.smR.setAttribute('opacity', n(.08 + .26 * sm));
+    r.chL.setAttribute('opacity', n(p.blush)); r.chR.setAttribute('opacity', n(p.blush));
+    r.chL.setAttribute('cy', n(58 - sm * 8)); r.chR.setAttribute('cy', n(58 - sm * 8));
+
+    /* eyes */
+    for (const [s, K, e1, bw] of [[-1, 'L', p.el, p.bl], [1, 'R', p.er, p.br]]) {
+      const far = clamp(s * y) * .13, e = clamp(p.eo * e1, 0, 1.4), sq = clamp(p.sq), hw = 44;
+      tf('eye' + K, `translate(${s * 80},-12) scale(${n(s * (1 - far))},1)`);
+      // local space: +x is the outer corner on both sides
+      const closed = clamp(1 - e / .3), top = lerp(-27 * e, 9 - sq * 24, closed), low = lerp(17 - sq * 8, 9 - sq * 24, closed);
+      const T = `C${-hw * .62},${n(top - 7)} ${hw * .5},${n(top - 8)} ${hw},${n(1 + sq * 2)}`, Lw = `C${hw * .5},${n(low + 1)} ${-hw * .4},${n(low + 3)} ${-hw},5`;
+      const E1 = `M${-hw},5 ${T} ${Lw}Z`; set('wh' + K, closed > .72 ? '' : E1); set('cp_eye' + K, closed > .72 ? 'M0,0' : E1);
+      const ig = r['ir' + K]; ig.setAttribute('transform', `scale(${s},1) translate(${n(p.gx * 15 + y * 3)},${n(-4 + p.gy * 9 + q * 2)})`);
+      set('lsh' + K, `M${-hw},7 ${T}`); set('lid' + K, `M${-hw},5 ${T}`);
+      set('cr' + K, `M${-hw + 6},${n(-9 - 6 * e)} C${-hw * .4},${n(top - 17)} ${hw * .4},${n(top - 18)} ${hw + 3},${n(-14)}`);
+      set('low' + K, closed > .8 ? '' : `M${-hw + 10},${n(low * .72 + 2)} C${-hw * .3},${n(low + 5)} ${hw * .45},${n(low + 4)} ${hw - 4},${n(3)}`);
+      /* brow: thick, slightly angular, his strongest feature */
+      const f = v => n(s * (v - far * 24)), iy = -bw - p.bi * .8, my = -bw * 1.12 - p.bi * .22, oy = -bw * .7 + p.bi * .28;
+      set('br' + K, `M${f(25)},${n(-39 + iy)} C${f(23)},${n(-50 + iy)} ${f(27)},${n(-59 + iy)} ${f(38)},${n(-62 + iy)} C${f(60)},${n(-67 + my)} ${f(80)},${n(-73 + my)} ${f(100)},${n(-73 + my)} C${f(122)},${n(-71 + my)} ${f(142)},${n(-60 + oy)} ${f(152)},${n(-43 + oy)} C${f(140)},${n(-48 + oy)} ${f(122)},${n(-52 + my)} ${f(100)},${n(-51 + my)} C${f(74)},${n(-50 + my)} ${f(46)},${n(-43 + iy)} ${f(25)},${n(-39 + iy)}Z`);
+      set('bh' + K, `M${f(36)},${n(-52 + iy)}L${f(44)},${n(-60 + iy)} M${f(54)},${n(-54 + my)}L${f(64)},${n(-67 + my)} M${f(76)},${n(-58 + my)}L${f(88)},${n(-72 + my)} M${f(100)},${n(-59 + my)}L${f(112)},${n(-70 + my)}`);
+    }
+
+    /* arms + hands */
+    for (const [s, K, sh] of [[-1, 'L', p.shL], [1, 'R', p.shR]]) {
+      const g = q => p[K + q], sx = s * 258, sy = 474 - sh, A = 292 * g('u'), Bn = 268 * g('l');
+      const [ex, ey, wx, wy] = elbow(sx, sy, g('x'), g('y'), A, Bn, s * g('b'));
+      const up = cap(sx, sy, 67, ex, ey, 52), fo = cap(ex, ey, 52, wx, wy, 40);
+      set('uo' + K, up); set('uf' + K, up); set('fo' + K, fo); set('ff' + K, fo);
+      const G = r['arm' + K]; G.setAttribute('x1', n(sx)); G.setAttribute('y1', n(sy)); G.setAttribute('x2', n(ex)); G.setAttribute('y2', n(ey));
+      const ua = atan2(ey - sy, ex - sx), fa = atan2(wy - ey, wx - ex), pt = (x, y, a, d, off) => `${n(x + d * cos(a) - off * sin(a))},${n(y + d * sin(a) + off * cos(a))}`;
+      const side = sin(fa - ua) > 0 ? -1 : 1, fl = hypot(wx - ex, wy - ey), ul = hypot(ex - sx, ey - sy);
+      set('rim' + K, `M${pt(ex, ey, fa, 26, side * 36)}L${pt(ex, ey, fa, max(30, fl - 54), side * 28)}`);
+      set('crs' + K, `M${pt(ex, ey, fa, 4, -side * 44)}Q${pt(ex, ey, fa, 12, -side * 18)} ${pt(ex, ey, fa, -8, side * 4)}M${pt(ex, ey, fa, 34, -side * 42)}Q${pt(ex, ey, fa, 34, -side * 22)} ${pt(ex, ey, fa, 20, -side * 4)}`);
+      /* cuff */
+      const cu = (d, w) => pt(wx, wy, fa, d, w);
+      set('cuff' + K, `M${cu(-34, -42)}L${cu(6, -37)}Q${cu(17, 0)} ${cu(6, 37)}L${cu(-34, 42)}Q${cu(-24, 0)} ${cu(-34, -42)}Z`);
+      set('crib' + K, [-24, -12, 0, 12, 24].map(w => `M${cu(-22, w)}L${cu(6, w * .94)}`).join(''));
+      const hs = g('s'); show('hand' + K, hs > .08);
+      this._hand(K, s, g, wx, wy, fa, set, show, tf, hs);
+      for (const h of ['mug', 'phone', 'marker']) show(K + h, prop === h && ((K === 'R') !== (!!pose.mirror !== this.hasAttribute('flip'))));
+      const mir = (g('f') < 0 ? -1 : 1) * s;   // the hand is mirrored when its back shows; undo that so the mug stays upright
+      if (prop === 'mug') { tf(K + 'mug', `translate(0,-166) rotate(${n(-g('r') * mir + (p._tilt || 0) * -mir * s)}) translate(0,66)`); r[K + 'steam'].setAttribute('opacity', n(.55 + .4 * W(u, 2))); }
+      if (prop === 'phone') tf(K + 'phone', `rotate(${n(-g('r') * mir * .5)} 0 -80)`);
+    }
+    show('p_sign', prop === 'sign'); show('p_laptop', prop === 'laptop');
+    if (prop === 'sign') tf('p_sign', `translate(${n((p.Lx + p.Rx) / 2)},${n((p.Ly + p.Ry) / 2 - 735)}) rotate(${n(atan2(p.Ry - p.Ly, p.Rx - p.Lx) / RAD)} 0 685)`);
+
+    /* effects pop in with the pose, then keep moving */
+    const flip = !!pose.mirror !== this.hasAttribute('flip') ? -1 : 1, pop = clamp(this._list.length > 1 ? (p._age - .25) * 4 : 1), over = pop < 1 ? pop * (1 + .5 * sin(pop * Math.PI)) : 1;
+    for (const k of ['question', 'idea', 'spark', 'alert', 'sweat', 'love']) show('f_' + k, fx === k && pop > 0);
+    const place = (k, x, y, s, rot) => tf(k, `translate(${n(x)},${n(y)}) rotate(${n(rot || 0)}) scale(${n(max(.001, s * over))})`);
+    if (fx === 'question') { tf('f_question', `translate(${flip * -345},-235)`); for (let i = 0; i < 3; i++) { const [x, y, s] = r['q' + i]._b; place('q' + i, x * flip, y + 9 * W(u, 2, i * .3), s, 9 * W(u, 1, i * .33) + (i - 1) * 8); } }
+    if (fx === 'idea') place('f_idea', flip * -350, -270 + 6 * W(u, 2), 1.12 + .06 * beat(u, 2), -10 * flip), r.rays.setAttribute('opacity', n(.55 + .45 * W(u, 4)));
+    if (fx === 'spark') for (let i = 0; i < 7; i++) { const [x, y, s] = r['sp' + i]._b; place('sp' + i, x, y, s * (.72 + .4 * W(u, 2, i * .37)), 24 * W(u, 1, i * .21)); }
+    if (fx === 'alert') place('f_alert', flip * -370, -200, 1.05 + .08 * beat(u, 4), 5 * W(u, 4));
+    if (fx === 'sweat') for (let i = 0; i < 2; i++) { const [x, y, s] = r['sw' + i]._b, d = (u * 2 + i * .5) % 1; place('sw' + i, flip * (-262 - x), -150 + y + 70 * d, s * min(1, 5 * d, 5 * (1 - d)), flip * 14); }
+    if (fx === 'love') { tf('f_love', `translate(${flip * 290},-220)`); for (let i = 0; i < 3; i++) { const [x, y, s] = r['lv' + i]._b; place('lv' + i, x * flip, y + 10 * W(u, 2, i * .3), s * (1 + .12 * W(u, 4, i * .2)), 8 * W(u, 1, i * .3)); } }
+    show('ledge', this._crop === 'peek');
+    if (this._crop === 'peek') { show('hands', false); show('arms', false); } else { show('hands', true); show('arms', true); }
+  }
+
+  /* A hand is a palm plus five jointed fingers. Curl is a 3D rotation projected flat,
+     so fingers shorten and fold over the palm the way real ones do. */
+  _hand(K, s, g, wx, wy, fa, set, show, tf, hs) {
+    const f = g('f'), sx = (f < 0 ? -1 : 1) * max(.34, abs(f)) * s, back = f < 0, r = this.r;
+    tf('hg' + K, `translate(${n(wx + 14 * cos(fa))},${n(wy + 14 * sin(fa))}) rotate(${n(g('r'))}) scale(${n(1.16 * hs * sx)},${n(1.16 * hs)}) translate(0,-8)`);
+    r[K + 'crease'].style.display = back ? 'none' : ''; r[K + 'knuck'].style.display = back ? '' : 'none';
+    const FN = [[-37, -104, 98, 15.5, -5, -9], [-11, -112, 110, 16, -1, -3], [16, -109, 100, 15.3, 3, 4], [40, -96, 78, 13.6, 8, 13]];
+    const put = (nm, i, d, tip) => { set(`${K}${nm}o${i}`, d); set(`${K}${nm}f${i}`, d); const e = r[`${K}${nm}n${i}`]; if (tip) { e.setAttribute('rx', tip[3]); e.setAttribute('ry', tip[4]); e.setAttribute('transform', `translate(${n(tip[0])},${n(tip[1])}) rotate(${n(tip[2])})`); } else e.setAttribute('rx', 0); };
+    const hook = g('h');
+    FN.forEach(([bx, by, len, w, a0, a1], j) => {
+      const i = j + 1, c = clamp(g(String(i)), -.05, 1.05); let a = (a0 + a1 * g('p')) * RAD;
+      const f1 = c * 82 * RAD, f2 = f1 + c * 98 * RAD, f3 = f2 + c * 48 * RAD, seg = [.44, .3, .26]; let x = bx, y = by; const pts = [[x, y]];
+      [f1, f2, f3].forEach((v, m) => { let aa = a; if (j === 0 && hook > 0) aa += hook * [-.2, -1.35, -2.1][m]; const l = len * seg[m] * cos(v) * (j === 0 && hook > 0 ? lerp(1, .96, hook) : 1); x += l * sin(aa); y -= l * cos(aa); pts.push([x, y, aa]); });
+      const d = cap(pts[0][0], pts[0][1], w, pts[1][0], pts[1][1], w * .97) + cap(pts[1][0], pts[1][1], w * .97, pts[2][0], pts[2][1], w * .92) + cap(pts[2][0], pts[2][1], w * .92, pts[3][0], pts[3][1], w * .86);
+      const curled = c > .55, top = (curled && !back) || (j === 0 && hook > .5);
+      const nail = back && !curled ? [pts[3][0] + 1 * sin(a), pts[3][1] - 2, a / RAD, w * .5, w * .62] : null;
+      put('t', i, top ? d : '', null); put('u', i, top ? '' : d, top ? null : nail);
+    });
+    /* thumb */
+    const t1 = -g('t') * RAD, t2 = t1 - g('k') * RAD, bx = -36, by = -40, ov = g('o') > .5 && !back;
+    const x1 = bx + 60 * sin(t1) - 6, y1 = by - 60 * cos(t1), x2 = x1 + 46 * sin(t2), y2 = y1 - 46 * cos(t2);
+    const d = cap(bx, by, 22, x1, y1, 17.5) + cap(x1, y1, 17.5, x2, y2, 14.5);
+    const top = ov || (hook > .5), nail = back ? [x2, y2, t2 / RAD, 7.5, 9.5] : null;
+    put('t', 0, top ? d : '', null); put('u', 0, top ? '' : d, top ? null : nail);
+  }
+
+  /* ── shared clock ── */
+  static _run() {
+    if (AlaapAvatar._raf || AlaapAvatar.manual) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let last = 0; const step = now => { if (AlaapAvatar.manual) { AlaapAvatar._raf = 0; return; } const dt = last ? min(.05, (now - last) / 1000) : 0; last = now; for (const a of AlaapAvatar._all) a._tick(dt); AlaapAvatar._raf = requestAnimationFrame(step); };
+    AlaapAvatar._raf = requestAnimationFrame(step);
+  }
+  static seekAll(t) { AlaapAvatar.manual = true; for (const a of AlaapAvatar._all) { a._from = null; a.seek(t); } }
+}
+const PALM = 'M-30,22 C-32,-4 -52,-22 -55,-54 C-57,-82 -56,-100 -50,-110 C-28,-126 26,-124 50,-104 C58,-88 54,-50 40,-22 C34,-8 32,4 30,22Z';
+AlaapAvatar._all = new Set(); AlaapAvatar.poses = Object.keys(POSES); AlaapAvatar.moods = Object.keys(MOODS); AlaapAvatar.fx = ['question', 'idea', 'spark', 'alert', 'sweat', 'love'];
+AlaapAvatar.addPose = (name, def) => { POSES[name] = def; AlaapAvatar.poses = Object.keys(POSES); }; AlaapAvatar.hand = hand;
+window.AlaapAvatar = AlaapAvatar;
+customElements.define('alaap-avatar', AlaapAvatar);
+})();
+</script>
+<script>
+{
+const tabs=[...document.querySelectorAll('nav a')],secs=tabs.map(a=>document.querySelector(a.hash));
+const mark=()=>{let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});tabs.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
+const U=[.97,.93,.9,.84,.77,.66,.55,.38],S=[.03,.06,.09,.13,.18,.22,.27,.33,.41,.48,.59,.7];
+const tr=document.getElementById('track'),cut=document.getElementById('cut'),line=tr.querySelector('.cut'),out=document.getElementById('cutout');
+tr.insertAdjacentHTML('beforeend',U.map(v=>`<i class="u" style="left:${v*100}%"></i>`).join('')+S.map(v=>`<i class="s" style="left:${v*100}%"></i>`).join(''));
+const draw=()=>{const c=cut.value/100;line.style.left=cut.value+'%';out.textContent=`Cut-off ${c.toFixed(2)}: catches ${U.filter(v=>v>=c).length} of 8 unsafe, wrongly flags ${S.filter(v=>v>=c).length} of 12 safe.`};
+cut.addEventListener('input',draw);draw();
+}
+</script></body></html>
